@@ -1,0 +1,292 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-pixel: "Silkscreen", ui-monospace, monospace;
+    --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overscroll-behavior: none;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overscroll-behavior: none;
+  }
+}
+
+.font-pixel {
+  font-family: var(--font-pixel);
+  letter-spacing: -0.02em;
+}
+
+.font-math {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Original CSS block-sandbox sky & pixel terrain textures (no third-party images) */
+.sandbox-sky {
+  background-color: #d9efe4;
+  background-image:
+    linear-gradient(180deg, #b8e1f5 0%, #d8f0f9 42%, #e9f5ec 100%),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.25) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(255, 255, 255, 0.25) 1px, transparent 1px);
+  background-size: 100% 100%, 32px 32px, 32px 32px;
+}
+
+.dark .sandbox-sky {
+  background-color: #131b18;
+  background-image:
+    linear-gradient(180deg, #0e1923 0%, #132122 50%, #141c17 100%),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 32px 32px, 32px 32px;
+}
+
+.grass-strip {
+  height: 14px;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      #3f8f4e 0px,
+      #3f8f4e 16px,
+      #4ca65c 16px,
+      #4ca65c 32px,
+      #357a42 32px,
+      #357a42 48px
+    );
+  border-top: 2px solid #25572e;
+  border-bottom: 3px solid #6b4b32;
+}
+
+.dark .grass-strip {
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      #275c32 0px,
+      #275c32 16px,
+      #2f6e3b 16px,
+      #2f6e3b 32px,
+      #1f4a28 32px,
+      #1f4a28 48px
+    );
+  border-top-color: #16331c;
+  border-bottom-color: #463121;
+}
+
+/* Tactile flat 3D block buttons */
+.btn-block {
+  border: 2px solid #2b302c;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35), 0 4px 0 #2b302c;
+  transition: transform 90ms ease, box-shadow 90ms ease, background-color 140ms ease;
+}
+
+.btn-block:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.45), 0 5px 0 #2b302c;
+}
+
+.btn-block:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.12), 0 1px 0 #2b302c;
+}
+
+.dark .btn-block {
+  border-color: #090c0a;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.14), 0 4px 0 #090c0a;
+}
+
+.dark .btn-block:active:not(:disabled) {
+  box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.35), 0 1px 0 #090c0a;
+}
+
+.board-card {
+  border: 2px solid #cbd5ce;
+  box-shadow: 0 4px 0 rgba(35, 48, 39, 0.1);
+}
+
+.dark .board-card {
+  border-color: #2c3a32;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.4);
+}
+
+/* Exam lockdown surface */
+.exam-lockdown {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  -webkit-touch-callout: none !important;
+  -webkit-user-drag: none !important;
+  touch-action: manipulation;
+  overscroll-behavior: none;
+}
+
+/* Print Preview & Strict A4 Times New Roman 11pt Engine */
+.print-document {
+  font-family: "Times New Roman", Times, serif !important;
+  font-size: 11pt !important;
+  line-height: 1.2 !important;
+  color: #000000 !important;
+  background: #ffffff !important;
+}
+
+.print-document h1 {
+  font-family: "Times New Roman", Times, serif !important;
+  font-size: 13pt !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  margin-bottom: 6pt;
+  break-after: avoid;
+}
+
+.print-document h2,
+.print-document h3 {
+  font-family: "Times New Roman", Times, serif !important;
+  font-size: 11.5pt !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  margin-top: 10pt;
+  margin-bottom: 4pt;
+  break-after: avoid;
+}
+
+.print-document p {
+  text-align: justify;
+  margin-bottom: 5pt;
+}
+
+.print-document table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8pt 0;
+  font-size: 10.5pt !important;
+}
+
+.print-document th,
+.print-document td {
+  border: 1px solid #000000 !important;
+  padding: 4pt 6pt !important;
+  text-align: left;
+  vertical-align: top;
+}
+
+.print-document th {
+  background-color: #efefef !important;
+  font-weight: 700;
+}
+
+.print-document tr,
+.print-document .avoid-break {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.print-document .page-break-before {
+  break-before: page;
+  page-break-before: always;
+}
+
+.print-document .answer-line {
+  border-bottom: 1px solid #444444;
+  height: 20pt;
+  width: 100%;
+  display: block;
+}
+
+.print-sheet-wrapper {
+  position: relative;
+}
+
+.print-watermark-fixed {
+  display: none;
+  pointer-events: none;
+  user-select: none;
+}
+
+.print-preview-watermark {
+  position: sticky;
+  top: 38%;
+  height: 0;
+  overflow: visible;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.print-document-layer {
+  position: relative;
+  z-index: 1;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 20mm 15mm 20mm 20mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-family: "Times New Roman", Times, serif !important;
+    font-size: 11pt !important;
+    line-height: 1.2 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .sandbox-sky,
+  .dark .sandbox-sky {
+    background: #ffffff !important;
+    background-image: none !important;
+  }
+
+  .print-sheet-wrapper {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+
+  .print-preview-watermark {
+    display: none !important;
+  }
+
+  .print-watermark-fixed {
+    display: flex !important;
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    pointer-events: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

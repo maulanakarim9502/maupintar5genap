@@ -1,0 +1,6 @@
+{
+  "name": "Dunia Belajar Kotak — MauPintar Kelas 5",
+  "description": "Aplikasi belajar & ujian aman SD/MI Kelas 5 Semester Genap Kurikulum Merdeka (Konteks Porong, Sidoarjo) bergaya game blok pixel dengan pemandu suara MauPintar, deteksi kecurangan AI, dan pusat cetak A4.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
