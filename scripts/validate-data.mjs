@@ -91,6 +91,19 @@ async function main() {
     }
     if (!Array.isArray(sb.gambar) || sb.gambar.length < 1) {
       warnings.push(`[MATERI] ${label}: belum memiliki metadata gambar`);
+    } else {
+      for (const g of sb.gambar) {
+        if (g.file) {
+          const cleanPath = g.file.replace(/^\/+/, '');
+          const publicCandidate = path.join('public', cleanPath);
+          if (!fs.existsSync(cleanPath) && !fs.existsSync(publicCandidate)) {
+            errors.push(`[GAMBAR] ${label}: file gambar tidak ditemukan di disk (${g.file})`);
+          }
+        }
+      }
+    }
+    if (!Array.isArray(sb.tabel) || sb.tabel.length < 1) {
+      errors.push(`[MATERI] ${label}: wajib memiliki minimal 1 tabel terstruktur agar mudah dipelajari`);
     }
 
     // PG validation
@@ -102,6 +115,7 @@ async function main() {
 
     const keyCounts = { A: 0, B: 0, C: 0, D: 0 };
     const seenPG = new Set();
+    let stimulusCount = 0;
     for (const q of pgList) {
       const norm = (q.soal || '').trim().toLowerCase();
       if (!norm) errors.push(`[PG] ${label}/${q.id}: teks soal kosong`);
@@ -109,9 +123,16 @@ async function main() {
       seenPG.add(norm);
       if (PLACEHOLDER_REGEX.test(q.soal)) errors.push(`[PG] ${label}/${q.id}: terdeteksi teks placeholder`);
 
+      const optValues = new Set();
       for (const opt of ['A', 'B', 'C', 'D']) {
-        if (!q.pilihan?.[opt] || !q.pilihan[opt].trim()) {
+        const val = q.pilihan?.[opt]?.trim();
+        if (!val) {
           errors.push(`[PG] ${label}/${q.id}: pilihan ${opt} kosong`);
+        } else {
+          if (optValues.has(val)) {
+            errors.push(`[PG] ${label}/${q.id}: pilihan duplikat "${val}"`);
+          }
+          optValues.add(val);
         }
       }
       if (!['A', 'B', 'C', 'D'].includes(q.kunci)) {
@@ -121,6 +142,27 @@ async function main() {
       }
       if (!q.pembahasan || !q.pembahasan.trim()) {
         errors.push(`[PG] ${label}/${q.id}: pembahasan kosong`);
+      }
+
+      if (q.stimulusTeks !== undefined) {
+        if (typeof q.stimulusTeks !== 'string' || !q.stimulusTeks.trim()) {
+          errors.push(`[STIMULUS] ${label}/${q.id}: stimulusTeks harus berupa string non-kosong`);
+        }
+      }
+      if (q.stimulusTabel !== undefined) {
+        if (!Array.isArray(q.stimulusTabel.kolom) || !Array.isArray(q.stimulusTabel.baris)) {
+          errors.push(`[STIMULUS] ${label}/${q.id}: stimulusTabel tidak valid`);
+        }
+      }
+      if (q.stimulusTeks || q.stimulusTabel || q.stimulusGambar) {
+        stimulusCount++;
+        if (q.stimulusGambar?.file) {
+          const cleanPath = q.stimulusGambar.file.replace(/^\/+/, '');
+          const publicCandidate = path.join('public', cleanPath);
+          if (!fs.existsSync(cleanPath) && !fs.existsSync(publicCandidate)) {
+            errors.push(`[STIMULUS] ${label}/${q.id}: file stimulusGambar tidak ditemukan (${q.stimulusGambar.file})`);
+          }
+        }
       }
     }
 
@@ -149,6 +191,30 @@ async function main() {
       skorTotal += Number(u.skor || 0);
       if (u.tipeTulisUlang) tulisUlangCount++;
       if (!u.kunci || !u.kunci.trim()) errors.push(`[URAIAN] ${label}/${u.id}: kunci jawaban kosong`);
+      if (u.stimulusTeks !== undefined) {
+        if (typeof u.stimulusTeks !== 'string' || !u.stimulusTeks.trim()) {
+          errors.push(`[STIMULUS] ${label}/${u.id}: stimulusTeks harus berupa string non-kosong`);
+        }
+      }
+      if (u.stimulusTabel !== undefined) {
+        if (!Array.isArray(u.stimulusTabel.kolom) || !Array.isArray(u.stimulusTabel.baris)) {
+          errors.push(`[STIMULUS] ${label}/${u.id}: stimulusTabel tidak valid`);
+        }
+      }
+      if (u.stimulusTeks || u.stimulusTabel || u.stimulusGambar) {
+        stimulusCount++;
+        if (u.stimulusGambar?.file) {
+          const cleanPath = u.stimulusGambar.file.replace(/^\/+/, '');
+          const publicCandidate = path.join('public', cleanPath);
+          if (!fs.existsSync(cleanPath) && !fs.existsSync(publicCandidate)) {
+            errors.push(`[STIMULUS] ${label}/${u.id}: file stimulusGambar tidak ditemukan (${u.stimulusGambar.file})`);
+          }
+        }
+      }
+    }
+
+    if (stimulusCount < 3) {
+      errors.push(`[STIMULUS] ${label}: wajib memiliki minimal 3 soal berbasis bacaan/tabel/gambar (ditemukan ${stimulusCount})`);
     }
 
     if (skorTotal !== 100) {

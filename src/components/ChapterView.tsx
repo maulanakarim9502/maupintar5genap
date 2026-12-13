@@ -27,6 +27,7 @@ import {
   SubjectMeta,
 } from '../types';
 import { ExamLockdown } from './ExamLockdown';
+import { QuestionStimulusBlock } from './QuestionStimulusBlock';
 
 type ChapterTab = 'materi' | 'pilgan' | 'uraian';
 
@@ -521,7 +522,7 @@ export function ChapterView({
                   src={img.file}
                   alt={img.alt}
                   referrerPolicy="no-referrer"
-                  className="w-full max-w-xl mx-auto rounded-lg object-cover border border-stone-200 dark:border-stone-700"
+                  className="w-full max-w-sm sm:max-w-md max-h-60 mx-auto rounded-lg object-contain bg-white border border-stone-200 dark:border-stone-700"
                 />
               ) : (
                 <div className="rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 p-4 sm:p-5 space-y-2">
@@ -626,6 +627,12 @@ export function ChapterView({
                 key={u.id}
                 className="rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50/70 dark:bg-stone-800/40 p-4 space-y-2"
               >
+                <QuestionStimulusBlock
+                  stimulusTeks={u.stimulusTeks}
+                  stimulusTabel={u.stimulusTabel}
+                  stimulusGambar={u.stimulusGambar}
+                  compact
+                />
                 <div className="flex items-start justify-between gap-3">
                   <p className={`font-semibold text-stone-900 dark:text-stone-100 ${fontSizeClass}`}>
                     {idx + 1}. {u.soal}

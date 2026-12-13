@@ -60,7 +60,7 @@ export const SUARA_SCRIPTS: Record<string, VoiceScriptLine[]> = {
     {
       id: 'mapel-1',
       emosi: 'ceria',
-      teks: 'Pilih dunia mata pelajaran yang ingin kamu pelajari hari ini! Ada sembilan mata pelajaran kelas lima semester genap.',
+      teks: 'Pilih dunia mata pelajaran yang ingin kamu pelajari hari ini! Semua mapel kelas lima semester genap sudah lengkap termasuk Seni Musik, Bahasa Jawa, dan BTQ.',
     },
   ],
   pilihBab: [

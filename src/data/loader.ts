@@ -30,11 +30,17 @@ export async function loadSubjectData(mapelId: string): Promise<Record<string, S
     case 'seni':
       mod = (await import('./subjects/seni')).SENI_DATA;
       break;
+    case 'senimusik':
+      mod = (await import('./subjects/senimusik')).SENIMUSIK_DATA;
+      break;
     case 'bing':
       mod = (await import('./subjects/bing')).BING_DATA;
       break;
     case 'bjawa':
       mod = (await import('./subjects/bjawa')).BJAWA_DATA;
+      break;
+    case 'btq':
+      mod = (await import('./subjects/btq')).BTQ_DATA;
       break;
     default:
       mod = {};
@@ -55,7 +61,7 @@ export async function loadSubBabData(mapelId: string, subBabId: string): Promise
 }
 
 export async function loadAllSubjectsData(): Promise<SubBabData[]> {
-  const ids = ['pai', 'pancasila', 'bindo', 'mtk', 'ipas', 'pjok', 'seni', 'bing', 'bjawa'];
+  const ids = ['pai', 'pancasila', 'bindo', 'mtk', 'ipas', 'pjok', 'seni', 'senimusik', 'bing', 'bjawa', 'btq'];
   const results = await Promise.all(ids.map((id) => loadSubjectData(id)));
   return results.flatMap((dict) => Object.values(dict));
 }

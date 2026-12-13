@@ -25,12 +25,15 @@ import {
   AppSettings,
   CompletedExamReport,
   OptionKey,
+  StimulusImage,
   SubBabData,
+  TableBlock,
   ViolationEvent,
 } from '../types';
 import { seededShuffle } from '../data/helpers';
 import { playAlertBeep, playBlockClick, playSuccessChime } from '../utils/audio';
 import { TeacherAuthModal } from './TeacherAuthModal';
+import { QuestionStimulusBlock } from './QuestionStimulusBlock';
 
 interface ExamLockdownProps {
   subBab: SubBabData;
@@ -129,11 +132,26 @@ export function ExamLockdown({
 
   // Strip answer keys from active memory view during exam (only look up on finish)
   const sanitizedQuestions = useMemo(() => {
-    const map = new Map<string, { id: string; soal: string; pilihan: Record<OptionKey, string>; level: string; indikator: string }>();
+    const map = new Map<
+      string,
+      {
+        id: string;
+        soal: string;
+        stimulusTeks?: string;
+        stimulusTabel?: TableBlock;
+        stimulusGambar?: StimulusImage;
+        pilihan: Record<OptionKey, string>;
+        level: string;
+        indikator: string;
+      }
+    >();
     subBab.pilgan.forEach((q) => {
       map.set(q.id, {
         id: q.id,
         soal: q.soal,
+        stimulusTeks: q.stimulusTeks,
+        stimulusTabel: q.stimulusTabel,
+        stimulusGambar: q.stimulusGambar,
         pilihan: q.pilihan,
         level: q.level,
         indikator: q.indikator,
@@ -842,7 +860,13 @@ export function ExamLockdown({
                     ) : (
                       <XCircle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
                     )}
-                    <div className="space-y-1.5 text-sm">
+                    <div className="space-y-2 text-sm flex-1 min-w-0">
+                      <QuestionStimulusBlock
+                        stimulusTeks={q.stimulusTeks}
+                        stimulusTabel={q.stimulusTabel}
+                        stimulusGambar={q.stimulusGambar}
+                        compact
+                      />
                       <p className="font-semibold text-stone-900 dark:text-stone-100">
                         {idx + 1}. {q.soal}
                       </p>
@@ -1066,6 +1090,12 @@ export function ExamLockdown({
                 Pelanggaran: {activeSession.violations.length}/{settings.strictMaxViolations} · Paket #{activeSession.shuffleSeed + 1}
               </span>
             </div>
+
+            <QuestionStimulusBlock
+              stimulusTeks={currentQ.stimulusTeks}
+              stimulusTabel={currentQ.stimulusTabel}
+              stimulusGambar={currentQ.stimulusGambar}
+            />
 
             <p className="text-base sm:text-lg font-semibold leading-relaxed text-stone-900 dark:text-stone-100">
               {currentQ.soal}

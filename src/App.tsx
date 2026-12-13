@@ -27,7 +27,7 @@ import {
   SLOGAN_LEMBAGA,
   STORAGE_KEYS,
 } from './config';
-import { KURIKULUM, TOTAL_BAB } from './data/kurikulum';
+import { KURIKULUM, TOTAL_BAB, TOTAL_SUBBAB } from './data/kurikulum';
 import { loadAllSubjectsData, loadSubBabData } from './data/loader';
 import { SUARA_SCRIPTS, VoiceScriptLine } from './data/suara';
 import {
@@ -376,7 +376,7 @@ export default function App() {
                 {JENJANG} · {KURIKULUM_LABEL}
               </p>
               <p className="text-xs text-stone-500 dark:text-stone-400">
-                9 Mata Pelajaran · {TOTAL_BAB} Bab Lengkap · 720 Soal PG Aman · 360 Soal Uraian
+                {KURIKULUM.length} Mata Pelajaran · {TOTAL_BAB} Bab Lengkap · {TOTAL_SUBBAB * 20} Soal PG Aman · {TOTAL_SUBBAB * 10} Soal Uraian
               </p>
             </div>
 
@@ -481,7 +481,7 @@ export default function App() {
                   Belajar, Hafalkan, Tulis Ulang, &amp; Ujian Jujur!
                 </h1>
                 <p className="text-sm sm:text-base text-stone-600 dark:text-stone-300 max-w-xl leading-relaxed">
-                  Seluruh <strong>9 mata pelajaran</strong> dan <strong>{TOTAL_BAB} bab semester genap</strong> siap dipelajari bersama pemandu suara <strong>{NAMA_PEMANDU}</strong>. Dilengkapi kotak <em>Hafalkan</em>, 10 soal uraian per bab, serta 20 soal pilihan ganda dengan <strong>Mode Lockdown &amp; Pengawas AI</strong>.
+                  Seluruh <strong>{KURIKULUM.length} mata pelajaran</strong> dan <strong>{TOTAL_BAB} bab semester genap</strong> (termasuk BTQ, Bahasa Jawa, &amp; Seni) siap dipelajari bersama pemandu suara <strong>{NAMA_PEMANDU}</strong>. Dilengkapi kotak <em>Hafalkan</em>, 10 soal uraian per bab, serta 20 soal pilihan ganda dengan <strong>Mode Lockdown &amp; Pengawas AI</strong>.
                 </p>
 
                 <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -525,9 +525,11 @@ export default function App() {
                 onClick={() => navigate('subjects')}
                 className="btn-block text-left rounded-xl bg-white dark:bg-stone-900 p-5 space-y-1.5"
               >
-                <div className="text-emerald-700 dark:text-emerald-400 font-bold text-xs">9 Dunia Mapel</div>
+                <div className="text-emerald-700 dark:text-emerald-400 font-bold text-xs">{KURIKULUM.length} Dunia Mapel</div>
                 <div className="font-bold text-base text-stone-900 dark:text-stone-100">Pilih Mata Pelajaran</div>
-                <div className="text-xs text-stone-500 dark:text-stone-400 tabular-nums">{TOTAL_BAB} bab · 1.080 soal siap pakai</div>
+                <div className="text-xs text-stone-500 dark:text-stone-400 tabular-nums">
+                  {TOTAL_BAB} bab · {(TOTAL_SUBBAB * 30).toLocaleString('id-ID')} soal siap pakai
+                </div>
               </button>
 
               <button
@@ -629,7 +631,7 @@ export default function App() {
                   Pilih Dunia Mata Pelajaran
                 </h1>
                 <p className="text-sm text-stone-600 dark:text-stone-300 mt-1">
-                  9 mata pelajaran lengkap · Semester Genap Kelas 5 (Kurikulum Merdeka)
+                  {KURIKULUM.length} mata pelajaran lengkap · Semester Genap Kelas 5 (Kurikulum Merdeka &amp; Mulok Sidoarjo)
                 </p>
               </div>
               <button
@@ -987,7 +989,7 @@ export default function App() {
                 ))}
               </ul>
               <p className="text-xs text-emerald-900 dark:text-emerald-200 bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-300 dark:border-emerald-800 rounded-lg p-3 mt-2">
-                <strong>Penyelarasan Modul SIBER &amp; CP Sidoarjo:</strong> Seluruh 40 Bab/Unit telah diselaraskan dengan buku resmi SIBI/Kemendikbudristek, buku Mulok Jawa Timur <em>Tantri Basa Kelas V</em> (Wulangan 5–8), serta Keputusan Kepala BSKAP No. 046/H/KR/2025 dengan susunan modul pendamping Sigap Belajar (SIBER).
+                <strong>Penyelarasan Modul SIBER &amp; CP Sidoarjo:</strong> Seluruh {TOTAL_BAB} Bab/Unit telah diselaraskan dengan buku resmi SIBI/Kemendikbudristek, Mulok Jawa Timur <em>Tantri Basa Kelas V</em> (Wulangan 5–8), Mulok BTQ Sidoarjo/Jawa Timur, serta Keputusan Kepala BSKAP No. 046/H/KR/2025 dengan susunan modul pendamping Sigap Belajar (SIBER).
               </p>
             </div>
 
@@ -1019,6 +1021,11 @@ export default function App() {
           <PrintCenter
             initialMapelId={printTarget.mapelId}
             initialSubBabId={printTarget.subBabId}
+            onLockPrint={async () => {
+              await logoutTeacher();
+              setTeacherAuthed(false);
+              setScreen('home');
+            }}
             onBack={() => navigate('home')}
           />
         )}

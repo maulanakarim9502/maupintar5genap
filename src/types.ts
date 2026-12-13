@@ -34,10 +34,19 @@ export interface MaterialImageMeta {
   visualType: 'illustration' | 'diagram-html';
 }
 
+export interface StimulusImage {
+  file: string;
+  caption?: string;
+  alt: string;
+}
+
 export interface PGQuestion {
   id: string;
   indikator: string;
   soal: string;
+  stimulusTeks?: string;
+  stimulusTabel?: TableBlock;
+  stimulusGambar?: StimulusImage;
   pilihan: Record<OptionKey, string>;
   kunci: OptionKey;
   pembahasan: string;
@@ -48,6 +57,9 @@ export interface UraianQuestion {
   id: string;
   indikator: string;
   soal: string;
+  stimulusTeks?: string;
+  stimulusTabel?: TableBlock;
+  stimulusGambar?: StimulusImage;
   skor: number;
   kunci: string;
   pedoman: string;

@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Printer, CheckSquare, Square, FileText, ArrowLeft, BookOpen } from 'lucide-react';
+import { Printer, CheckSquare, Square, FileText, ArrowLeft, BookOpen, Lock } from 'lucide-react';
 import { KURIKULUM } from '../data/kurikulum';
 import { loadSubjectData } from '../data/loader';
-import { SubBabData } from '../types';
+import { StimulusImage, SubBabData, TableBlock } from '../types';
 import {
   JENJANG,
   KURIKULUM as KURIKULUM_LABEL,
@@ -18,10 +18,67 @@ type PrintKind = 'materi' | 'pilgan' | 'uraian' | 'paket';
 interface PrintCenterProps {
   initialMapelId?: string;
   initialSubBabId?: string;
+  onLockPrint?: () => void;
   onBack: () => void;
 }
 
-export function PrintCenter({ initialMapelId, initialSubBabId, onBack }: PrintCenterProps) {
+function PrintQuestionStimulus({
+  stimulusTeks,
+  stimulusTabel,
+  stimulusGambar,
+}: {
+  stimulusTeks?: string;
+  stimulusTabel?: TableBlock;
+  stimulusGambar?: StimulusImage;
+}) {
+  if (!stimulusTeks && !stimulusTabel && !stimulusGambar) return null;
+  return (
+    <div style={{ border: '0.8pt solid #555', padding: '5pt 7pt', margin: '3pt 0 5pt 0', backgroundColor: '#fafafa' }}>
+      {stimulusTeks && (
+        <div style={{ fontSize: '10pt', marginBottom: stimulusTabel || stimulusGambar ? '4pt' : 0, whiteSpace: 'pre-line' }}>
+          <strong>Bacaan:</strong> {stimulusTeks}
+        </div>
+      )}
+      {stimulusGambar && (
+        <div style={{ textAlign: 'center', margin: '4pt 0' }}>
+          <img
+            src={stimulusGambar.file}
+            alt={stimulusGambar.alt}
+            style={{ maxWidth: '75mm', maxHeight: '48mm', objectFit: 'contain', border: '0.5pt solid #888', display: 'inline-block' }}
+          />
+          {stimulusGambar.caption && (
+            <div style={{ fontSize: '8.5pt', fontStyle: 'italic', marginTop: '2pt' }}>{stimulusGambar.caption}</div>
+          )}
+        </div>
+      )}
+      {stimulusTabel && (
+        <div style={{ marginTop: '3pt' }}>
+          <div style={{ fontSize: '9.5pt', fontWeight: 700, marginBottom: '2pt' }}>{stimulusTabel.judul}</div>
+          <table>
+            <thead>
+              <tr>
+                {stimulusTabel.kolom.map((k, ki) => (
+                  <th key={ki}>{k}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {stimulusTabel.baris.map((row, ri) => (
+                <tr key={ri}>
+                  {row.map((cell, ci) => (
+                    <td key={ci}>{cell}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function PrintCenter({ initialMapelId, initialSubBabId, onLockPrint, onBack }: PrintCenterProps) {
   const [mapelId, setMapelId] = useState(initialMapelId || 'pai');
   const [loadedMapel, setLoadedMapel] = useState<Record<string, SubBabData>>({});
   const [selectedIds, setSelectedIds] = useState<string[]>(initialSubBabId ? [initialSubBabId] : []);
@@ -96,15 +153,27 @@ export function PrintCenter({ initialMapelId, initialSubBabId, onBack }: PrintCe
             </div>
           </div>
 
-          <button
-            type="button"
-            disabled={selectedDocs.length === 0}
-            onClick={handlePrint}
-            className="btn-block inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-45 text-white text-sm font-bold whitespace-nowrap"
-          >
-            <Printer className="w-4 h-4" />
-            <span>Cetak / Simpan PDF (A4)</span>
-          </button>
+          <div className="flex items-center gap-2 flex-wrap">
+            {onLockPrint && (
+              <button
+                type="button"
+                onClick={onLockPrint}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2.5 min-h-[44px] rounded-lg border border-stone-300 dark:border-stone-700 bg-stone-100 dark:bg-stone-800 hover:bg-red-50 dark:hover:bg-red-950/40 text-stone-800 dark:text-stone-200 text-xs font-bold whitespace-nowrap"
+              >
+                <Lock className="w-3.5 h-3.5 text-amber-600" />
+                <span>Kunci Mode Cetak</span>
+              </button>
+            )}
+            <button
+              type="button"
+              disabled={selectedDocs.length === 0}
+              onClick={handlePrint}
+              className="btn-block inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-45 text-white text-sm font-bold whitespace-nowrap"
+            >
+              <Printer className="w-4 h-4" />
+              <span>Cetak / Simpan PDF (A4)</span>
+            </button>
+          </div>
         </div>
 
         <div className="grid md:grid-cols-3 gap-4">
@@ -461,6 +530,19 @@ export function PrintCenter({ initialMapelId, initialSubBabId, onBack }: PrintCe
                       </div>
                     )}
 
+                    {doc.gambar?.filter((g) => g.file).map((img) => (
+                      <div key={img.id} className="avoid-break" style={{ border: '0.8pt solid #888', padding: '6pt', margin: '8pt 0', textAlign: 'center' }}>
+                        <img
+                          src={img.file!}
+                          alt={img.alt}
+                          style={{ maxWidth: '85mm', maxHeight: '55mm', objectFit: 'contain', display: 'inline-block', border: '0.5pt solid #aaa' }}
+                        />
+                        <div style={{ fontSize: '8.5pt', fontStyle: 'italic', marginTop: '3pt' }}>
+                          {img.caption} — <em>© {NAMA_LEMBAGA}</em>
+                        </div>
+                      </div>
+                    ))}
+
                     <div className="avoid-break" style={{ border: '1.5px solid #000', padding: '7pt 10pt', margin: '10pt 0' }}>
                       <strong>KOTAK HAFALKAN (Poin Inti untuk Ditulis Ulang):</strong>
                       <ol style={{ margin: '4pt 0 0 18pt', padding: 0 }}>
@@ -535,6 +617,11 @@ export function PrintCenter({ initialMapelId, initialSubBabId, onBack }: PrintCe
                     </p>
                     {doc.pilgan.map((q, qi) => (
                       <div key={q.id} className="avoid-break" style={{ marginBottom: '7pt' }}>
+                        <PrintQuestionStimulus
+                          stimulusTeks={q.stimulusTeks}
+                          stimulusTabel={q.stimulusTabel}
+                          stimulusGambar={q.stimulusGambar}
+                        />
                         <div><strong>{qi + 1}.</strong> {q.soal}</div>
                         <div style={{ paddingLeft: '16pt', marginTop: '2pt' }}>
                           <div>A. {q.pilihan.A}</div>
@@ -567,6 +654,11 @@ export function PrintCenter({ initialMapelId, initialSubBabId, onBack }: PrintCe
                     )}
                     {doc.uraian.map((u, ui) => (
                       <div key={u.id} className="avoid-break" style={{ marginBottom: '10pt' }}>
+                        <PrintQuestionStimulus
+                          stimulusTeks={u.stimulusTeks}
+                          stimulusTabel={u.stimulusTabel}
+                          stimulusGambar={u.stimulusGambar}
+                        />
                         <div>
                           <strong>{ui + 1}.</strong> {u.soal} <span style={{ fontSize: '9.5pt' }}>(Skor: {u.skor})</span>
                         </div>

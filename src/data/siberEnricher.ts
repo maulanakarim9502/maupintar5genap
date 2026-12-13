@@ -792,6 +792,124 @@ const SIBER_MAP: Record<string, SiberExtra> = {
       pengayaan: 'Identifikasi sandhangan apa wae kang dibutuhake kanggo nulis jeneng kutha lan papan ing Sidoarjo: Porong, Sidoarjo, Buduran, lan Tanggulangin!',
     },
   },
+
+  // === 10. SENI MUSIK (UNIT 4 - 5) ===
+  'smk-u4-s1': {
+    artikelPemahaman: {
+      judul: 'Artikel Pemahaman: Trik Mudah Membedakan Alat Musik Ritmis, Melodis, dan Harmonis',
+      paragraf: [
+        'Biar langsung paham ala belajar cepat: coba bayangkan kelompok drumband atau gamelan di sekolahmu! Alat seperti kendhang, rebana, dan triangle hanya mengatur ketukan/irama tanpa nada do-re-mi — itulah alat musik RITMIS. Sementara pianika, rekorder, dan angklung bisa menyanyikan rangkaian nada lagu — itulah alat musik MELODIS!',
+        'Kunci hafalan cepat saat ujian Seni Musik: perhatikan cara memainkannya (ditiup, dipukul, dipetik, digesek, digoyang) dan sumber bunyinya (aerofon/udara, membranofon/kulit, idiofon/badan alat, kordofon/senar). Dengan membandingkan tabel jenis alat musik, kamu pasti tidak akan tertukar lagi.',
+      ],
+    },
+    aktivitasSiber: {
+      profilP5: ['Kreatif', 'Bergotong Royong', 'Berkebinekaan Global'],
+      tugasMandiri: [
+        'Tuliskan 4 contoh alat musik ritmis dan 4 contoh alat musik melodis lengkap dengan cara memainkannya.',
+        'Gambarlah posisi penjarian nada C–D–E–F–G pada lubang rekorder sopran atau tuts pianika di buku catatanmu.',
+      ],
+      tugasKelompok: 'Bentuk kelompok berisi 4 siswa lalu mainkan melodi lagu "Gundul-Gundul Pacul" atau "Ibu Kita Kartini" memakai pianika dengan iringan ketukan ritmis tepuk meja/marakas botol.',
+      perbaikan: 'Ulangi hafalan 4 pengelompokan sumber bunyi (idiofon, membranofon, kordofon, aerofon) dan nilai ketukan not penuh sampai seperempat.',
+      pengayaan: 'Coba kenali 3 alat musik gamelan Jawa yang ada di sanggar/ekskul sekolahmu (kendhang, saron, gong) lalu klasifikasikan termasuk ritmis atau melodis!',
+    },
+  },
+  'smk-u5-s1': {
+    artikelPemahaman: {
+      judul: 'Artikel Pemahaman: Rahasia Bernyanyi Merdu dengan Pernapasan Diafragma & Apresiasi Musik Daerah',
+      paragraf: [
+        'Pernahkah suara kita terasa goyang atau napas habis di tengah kalimat lagu? Trik jitu penyanyi paduan suara adalah memakai pernapasan DIAFRAGMA (otot perut bagian bawah dada terasa mengembang saat menarik napas), bukan mengangkat bahu! Ditambah artikulasi huruf vokal (a-i-u-e-o) yang jelas dan intonasi tepat nada, nyanyian pasti terdengar merdu.',
+        'Sebagai generasi muda Jawa Timur, kita juga belajar mengapresiasi lagu daerah seperti "Rek Ayo Rek" (Surabaya/Jatim), "Tanduk Majeng" (Madura), "Gundul-Gundul Pacul" (Jawa Tengah), hingga lagu wajib nasional serta mengenal tempo (Largo, Moderato, Allegro) dan dinamika (piano/lembut, forte/keras).',
+      ],
+    },
+    aktivitasSiber: {
+      profilP5: ['Berkebinekaan Global', 'Kreatif', 'Bergotong Royong'],
+      tugasMandiri: [
+        'Tuliskan perbedaan teknik vokal intonasi, artikulasi, frasering, dan ekspresi dengan kata kuncimu sendiri.',
+        'Sebutkan 5 judul lagu daerah beserta asal provinsinya masing-masing (minimal 2 dari Jawa Timur!).',
+      ],
+      tugasKelompok: 'Nyanyikan lagu daerah Jawa Timur "Rek Ayo Rek" atau "Tanduk Majeng" bersama kelompokmu dengan pernapasan diafragma dan dinamika lembut–kuat yang kompak.',
+      perbaikan: 'Hafalkan kembali istilah tempo (Largo, Andante, Moderato, Allegro) serta tanda dinamika (p, mf, f) dan artinya.',
+      pengayaan: 'Tuliskan 3 kalimat pesan moral/apresiasi setelah mendengarkan lagu wajib nasional atau lagu daerah bersama keluargamu di rumah.',
+    },
+  },
+
+  // === 11. BTQ MULOK SIDOARJO / JATIM (BAB 1 - 4) ===
+  'btq-b1-s1': {
+    artikelPemahaman: {
+      judul: 'Artikel Pemahaman: Menguasai Mad Thabi’i (2 Harakat) dan Cabang Mad Far’i Tanpa Tertukar',
+      paragraf: [
+        'Tips cepat belajar tajwid BTQ biar langsung hafal: ingat rumus kunci MAD THABI’I alias Mad Asli = "Fathah ketemu Alif, Kasrah ketemu Ya sukun, Dhammah ketemu Wawu sukun", panjangnya selalu tepat 2 harakat (1 alif)! Kalau tidak bertemu hamzah atau sukun sesudahnya, tetap 2 harakat.',
+        'Nah, kapan panjangnya bertambah jadi 4–5 harakat? Begitu Mad Thabi’i bertemu HAMZAH! Jika hamzahnya masih satu kata disebut MAD WAJIB MUTTASHIL (4–5 harakat). Jika hamzahnya sudah beda kata disebut MAD JAIZ MUNFASHIL (2/4/5 harakat). Sedangkan jika dibaca waqaf (berhenti) di akhir ayat disebut MAD ARIDH LISSUKUN!',
+      ],
+    },
+    aktivitasSiber: {
+      profilP5: ['Beriman, Bertakwa kepada Tuhan YME & Berakhlak Mulia', 'Mandiri'],
+      tugasMandiri: [
+        'Salinlah 3 huruf mad beserta pasangannya (ا-فتحة, يْ-كسرة, وْ-ضمة) dan cari 3 contoh bacaan Mad Thabi’i di Q.S. Al-Ma’un.',
+        'Bedakan panjang bacaan Mad Wajib Muttashil, Mad Jaiz Munfashil, dan Mad Aridh Lissukun dalam tabel kecil.',
+      ],
+      tugasKelompok: 'Simak bacaan teman sebangkumu membaca Q.S. Al-Fil dan Q.S. Al-Kautsar, lalu tandai mana bacaan panjang 2 harakat dan mana bacaan mad saat waqaf di akhir ayat.',
+      perbaikan: 'Latih kembali membedakan "Muttashil" (bersambung = satu kata) dan "Munfashil" (terpisah = dua kata) agar tidak terbalik saat ujian.',
+      pengayaan: 'Tuliskan masing-masing 2 contoh bacaan Mad Iwadh (tanwin fathah di akhir ayat seperti عَلِيمًا حَكِيمًا saat waqaf) dan Mad Aridh Lissukun dari Juz 30.',
+    },
+  },
+  'btq-b2-s1': {
+    artikelPemahaman: {
+      judul: 'Artikel Pemahaman: Rumus Jembatan Keledai 5 Hukum Nun Sukun & Tanwin',
+      paragraf: [
+        'Saat mengaji di TPQ Porong, hukum Nun Sukun (نْ) dan Tanwin (ـً ـٍ ـٌ) adalah ilmu paling sering keluar! Pakai rumus cepat ini: (1) IDZHAR HALQI = jelas, ketemu 6 huruf tenggorokan (ء هـ ع ح غ خ); (2) IDGHAM BIGHUNNAH = masuk berdengung 2 harakat, ketemu 4 huruf ي ن م و ("YANMU"); (3) IDGHAM BILAGHUNNAH = masuk tanpa dengung, ketemu ل dan ر!',
+        '(4) IQLAB = paling gampang dihafal karena cuma 1 huruf: ketemu ب (nun/tanwin berubah jadi bunyi mim samar disertai dengung); dan (5) IKHFA HAQIQI = dibaca samar-samar berdengung, ketemu 15 huruf sisanya (ت ث ج د ذ ز س ش ص ض ط ظ ف ق ك). Praktis dan anti tertukar!',
+      ],
+    },
+    aktivitasSiber: {
+      profilP5: ['Beriman, Bertakwa kepada Tuhan YME & Berakhlak Mulia', 'Bernalar Kritis'],
+      tugasMandiri: [
+        'Tuliskan pembagian 28 huruf hijaiyah ke dalam 5 hukum Nun Sukun/Tanwin: Idzhar (6), Idgham Bighunnah (4), Idgham Bilaghunnah (2), Iqlab (1), dan Ikhfa Haqiqi (15).',
+        'Identifikasi 5 contoh hukum Nun Sukun/Tanwin yang terdapat dalam Q.S. Al-Qari’ah atau Al-Ghasyiyah.',
+      ],
+      tugasKelompok: 'Mainkan kartu tebak tajwid: satu siswa menyebut huruf sesudah nun sukun (misal ب atau ل atau ح), teman lain langsung menjawab nama hukum dan cara membacanya.',
+      perbaikan: 'Hafalkan kata kunci "YANMU" (ي ن م و) untuk Idgham Bighunnah dan pasangan ل ر untuk Idgham Bilaghunnah.',
+      pengayaan: 'Cari tahu apa yang terjadi pada bacaan "دُنْيَا / بُنْيَانٌ" saat nun sukun dan huruf ي berada dalam satu kata (Idzhar Wajib/Muthlaq)!',
+    },
+  },
+  'btq-b3-s1': {
+    artikelPemahaman: {
+      judul: 'Artikel Pemahaman: Kuasai 3 Hukum Mim Sukun (Syafawi) dan Bacaan Ghunnah',
+      paragraf: [
+        'Kalau Nun Sukun punya 5 hukum, Mim Sukun (مْ) justru super ringkas karena cuma punya 3 hukum bibir (Syafawi)! Catat jembatan ingatannya: (1) Ketemu huruf م → IDGHAM MIMI (melebur dengan dengung 2 harakat); (2) Ketemu huruf ب → IKHFA SYAFAWI (samar di bibir + dengung 2 harakat); (3) Ketemu 26 huruf lainnya → IDZHAR SYAFAWI (jelas tanpa dengung, terutama hati-hati di huruf و dan ف)!',
+        'Jangan lupakan pula hukum GHUNNAH MUSYADDADAH: setiap huruf Nun bertasydid (نّ) atau Mim bertasydid (مّ) seperti pada "إِنَّا" dan "عَمَّ" wajib ditahan berdengung jelas sepanjang 2–3 harakat!',
+      ],
+    },
+    aktivitasSiber: {
+      profilP5: ['Beriman, Bertakwa kepada Tuhan YME & Berakhlak Mulia', 'Mandiri'],
+      tugasMandiri: [
+        'Buatlah bagan cabang 3 hukum Mim Sukun beserta huruf pemicu dan cara membacanya.',
+        'Temukan 3 contoh Ghunnah (نّ / مّ) dan 3 contoh Hukum Mim Sukun di dalam Q.S. Al-Fil dan Q.S. Quraisy.',
+      ],
+      tugasKelompok: 'Berpasanganlah menyimak pelafalan Idgham Mimi ("لَهُمْ مَغْفِرَةٌ") dan Ikhfa Syafawi ("تَرْمِيهِمْ بِحِجَارَةٍ") agar panjang dengung tepat 2 harakat.',
+      perbaikan: 'Bandingkan kata "Syafawi" (bibir — untuk hukum Mim Sukun) dengan "Halqi" (tenggorokan — untuk Idzhar Nun Sukun) agar tidak tertukar.',
+      pengayaan: 'Tuliskan contoh 3 ayat pendek yang memuat ketiganya sekaligus saat membaca tadarus bersama keluarga di rumah.',
+    },
+  },
+  'btq-b4-s1': {
+    artikelPemahaman: {
+      judul: 'Artikel Pemahaman: Pantulan Qalqalah, Alif Lam (ال), & Khazanah Khot/Hafalan Juz 30',
+      paragraf: [
+        'Ingin bacaan Al-Qur’anmu terdengar fasih dan mantap? Kuasai dua hal kunci di bab penutup BTQ: Pertama, QALQALAH (pantulan) yang berlaku untuk 5 huruf "BA-JU-DI-TO-QO" (ب ج د ط ق). Jika mati asli di tengah kata disebut Qalqalah Sugra (pantulan ringan); jika mati karena waqaf di ujung ayat disebut Qalqalah Kubra (pantulan lebih mantap dan jelas)!',
+        'Kedua, bedakan Alif Lam (ال) yang bertemu 14 huruf Qamariyah (dibaca jelas bunyi "Al-", ada sukun di lam) vs 14 huruf Syamsiyah (bunyi lam melebur ke huruf bertasydid seperti Asy-Syamsu). Lengkapi hafalan dan tulisan rapi khot Naskhi pada Q.S. Al-‘Alaq, Al-Ma’un, dan Al-Qari’ah!',
+      ],
+    },
+    aktivitasSiber: {
+      profilP5: ['Beriman, Bertakwa kepada Tuhan YME & Berakhlak Mulia', 'Kreatif', 'Mandiri'],
+      tugasMandiri: [
+        'Salinlah Q.S. Al-Ma’un ayat 1–7 dengan tulisan Arab khot Naskhi yang rapi di buku tulis bergaris BTQ.',
+        'Klasifikasikan 6 kata ber-alif-lam (اَلْحَمْدُ، الرَّحْمٰنِ، اَلْقَمَرُ، الشَّمْسُ، اَلْمَاعُونُ، النَّاسُ) ke dalam Alif Lam Qamariyah atau Syamsiyah.',
+      ],
+      tugasKelompok: 'Setorkan hafalan Q.S. Al-Ma’un dan Q.S. Al-Fil secara bergantian dengan memperhatikan pantulan Qalqalah Sugra/Kubra bersama teman kelompokmu.',
+      perbaikan: 'Hafalkan perbedaan Qalqalah Sugra (tengah kata) dan Qalqalah Kubra (akhir bacaan/waqaf) dengan 2 contoh masing-masing.',
+      pengayaan: 'Tuliskan 3 hikmah menjaga anak yatim dan tidak lalai dalam salat dari isi kandungan Q.S. Al-Ma’un.',
+    },
+  },
 };
 
 export function enrichSubBabWithSiber(sb: SubBabData): SubBabData {

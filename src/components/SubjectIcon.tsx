@@ -1,12 +1,14 @@
 import {
   Activity,
   BookOpen,
+  BookOpenCheck,
   Calculator,
   Compass,
   Feather,
   Globe,
   Languages,
   MoonStar,
+  Music,
   Palette,
   ScrollText,
   Shield,
@@ -29,10 +31,14 @@ export function SubjectIcon({ id, className = 'w-6 h-6' }: { id: string; classNa
       return <Activity className={className} />;
     case 'seni':
       return <Palette className={className} />;
+    case 'senimusik':
+      return <Music className={className} />;
     case 'bing':
       return <Languages className={className} />;
     case 'bjawa':
       return <ScrollText className={className} />;
+    case 'btq':
+      return <BookOpenCheck className={className} />;
     case 'globe':
       return <Globe className={className} />;
     case 'compass':
