@@ -221,30 +221,63 @@ export function ExamLockdown({
             frameBase64: includeFrame ? captureConsentedFrame() : undefined,
           }),
         });
-        const data = await res.json();
-        setAiChecking(false);
-        if (!res.ok || !data.ok) {
-          setLastAiError(data.error || 'Analisis AI sementara tidak tersedia.');
-          return undefined;
+        const contentType = res.headers.get('content-type') || '';
+        if (contentType.includes('application/json') && res.ok) {
+          const data = await res.json();
+          setAiChecking(false);
+          if (data.ok) {
+            const assessment: AIProctorAssessment = {
+              riskLevel: data.riskLevel,
+              riskScore: data.riskScore,
+              shouldLock: Boolean(data.shouldLock),
+              summary: data.summary,
+              indicators: Array.isArray(data.indicators) ? data.indicators : [],
+              recommendation: data.recommendation || '',
+              source: data.source || 'gemini-4-hydrogen',
+              analyzedAt: data.analyzedAt || new Date().toISOString(),
+            };
+            if (sessionRef.current && sessionRef.current.sessionId === sess.sessionId) {
+              onUpdateSession({ ...sessionRef.current, aiAssessment: assessment });
+            }
+            return assessment;
+          }
         }
-        const assessment: AIProctorAssessment = {
-          riskLevel: data.riskLevel,
-          riskScore: data.riskScore,
-          shouldLock: Boolean(data.shouldLock),
-          summary: data.summary,
-          indicators: Array.isArray(data.indicators) ? data.indicators : [],
-          recommendation: data.recommendation || '',
-          source: data.source || 'gemini-4-hydrogen',
-          analyzedAt: data.analyzedAt || new Date().toISOString(),
-        };
-        if (sessionRef.current && sessionRef.current.sessionId === sess.sessionId) {
-          onUpdateSession({ ...sessionRef.current, aiAssessment: assessment });
-        }
-        return assessment;
+        throw new Error('Fallback local heuristic');
       } catch {
         setAiChecking(false);
-        setLastAiError('Gagal menghubungi layanan AI pengawas.');
-        return undefined;
+        const riskScore = Math.min(
+          100,
+          sess.violations.length * 40 +
+            tooFastCount * 6 +
+            sess.blockedActionCount * 8 +
+            sess.resizeAnomalyCount * 20,
+        );
+        const riskLevel: AIProctorAssessment['riskLevel'] =
+          riskScore >= 60 ? 'TINGGI' : riskScore >= 25 ? 'WASPADA' : 'AMAN';
+        const fallbackAssessment: AIProctorAssessment = {
+          riskLevel,
+          riskScore,
+          shouldLock: sess.violations.length >= 2 || riskScore >= 75,
+          summary:
+            riskLevel === 'AMAN'
+              ? 'Aktivitas ujian berlangsung normal tanpa indikasi pelanggaran fokus layar.'
+              : 'Terdeteksi beberapa catatan aktivitas layar/kecepatan jawab yang perlu diperhatikan guru.',
+          indicators: [
+            `Pelanggaran layar/tab: ${sess.violations.length} kali`,
+            `Aksi diblokir (salin/pintasan): ${sess.blockedActionCount} kali`,
+            `Jawaban sangat cepat (<3 dtk): ${tooFastCount} soal`,
+          ],
+          recommendation:
+            riskLevel === 'AMAN'
+              ? 'Pertahankan kejujuran saat ujian.'
+              : 'Guru dapat meninjau log pelanggaran atau mengaktifkan acak ulang soal.',
+          source: 'local-proctor-guard',
+          analyzedAt: new Date().toISOString(),
+        };
+        if (sessionRef.current && sessionRef.current.sessionId === sess.sessionId) {
+          onUpdateSession({ ...sessionRef.current, aiAssessment: fallbackAssessment });
+        }
+        return fallbackAssessment;
       }
     },
     [settings.aiProctorEnabled, captureConsentedFrame, onUpdateSession],

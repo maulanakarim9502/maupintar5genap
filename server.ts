@@ -13,14 +13,24 @@ const __dirname = path.dirname(__filename);
 
 const PORT = Number(process.env.PORT) || 3000;
 const AUTH_SALT = 'dbk_porong_v1:';
-// Default salted SHA-256 digest (plaintext key is never stored or exposed)
+// Default salted SHA-256 digests (plaintext secrets are never stored or exposed)
 let activeTeacherHash =
   (process.env.TEACHER_PASSWORD_HASH && process.env.TEACHER_PASSWORD_HASH.trim().toLowerCase()) ||
   '19834cfcb1c54c271663b2f6269b26115b47b8b4844e7eff7221941d4f435048';
 
-// In-memory teacher session tokens (TTL 4 hours)
+const MASTER_EMAIL_HASH = 'f7a4a71aa95df6a51d82925d6771134c2908c3807d3fc98d07124a1464b12fea';
+const MASTER_USERNAME_HASH = '6ad0adc2adb661db493289289bb0d88854700924d12bc7847db65273df122c15';
+const MASTER_PIN_HASH = '283fd6e83bb4995d1c634d22f22a2da3b37e0ff75335886e190278a5c811a3f6';
+
+const MASTER_TEACHER_PROFILE = {
+  name: 'Maulana Karim',
+  institution: 'MauPintar Bimbingan Belajar',
+  role: 'Pengelola & Guru Utama',
+};
+
+// In-memory teacher session tokens (TTL 12 hours)
 const teacherSessions = new Map<string, number>();
-const SESSION_TTL_MS = 4 * 60 * 60 * 1000;
+const SESSION_TTL_MS = 12 * 60 * 60 * 1000;
 
 // Rate limit for failed password attempts per IP
 const failedAttempts = new Map<string, { count: number; lockedUntil: number }>();
@@ -83,6 +93,7 @@ async function startServer() {
       const waitSec = Math.ceil((record.lockedUntil - now) / 1000);
       return res.status(429).json({
         ok: false,
+        source: 'dbk-auth',
         error: `Terlalu banyak percobaan salah. Tunggu ${waitSec} detik sebelum mencoba lagi.`,
         retryAfterSec: waitSec,
       });
@@ -90,7 +101,7 @@ async function startServer() {
 
     const password = typeof req.body?.password === 'string' ? req.body.password.trim() : '';
     if (!password) {
-      return res.status(400).json({ ok: false, error: 'Kata sandi wajib diisi.' });
+      return res.status(400).json({ ok: false, source: 'dbk-auth', error: 'Kata sandi wajib diisi.' });
     }
 
     const candidateHash = hashPassword(password);
@@ -100,6 +111,7 @@ async function startServer() {
         failedAttempts.set(ip, { count: 0, lockedUntil: now + LOCK_DURATION_MS });
         return res.status(429).json({
           ok: false,
+          source: 'dbk-auth',
           error: 'Sandi salah 5 kali. Akses dikunci sementara selama 30 detik.',
           retryAfterSec: 30,
         });
@@ -107,6 +119,7 @@ async function startServer() {
       failedAttempts.set(ip, { count: nextCount, lockedUntil: 0 });
       return res.status(401).json({
         ok: false,
+        source: 'dbk-auth',
         error: `Kata sandi guru tidak cocok. Sisa percobaan: ${MAX_FAILED - nextCount}.`,
       });
     }
@@ -114,36 +127,118 @@ async function startServer() {
     failedAttempts.delete(ip);
     const token = crypto.randomBytes(32).toString('hex');
     teacherSessions.set(token, now + SESSION_TTL_MS);
-    return res.json({ ok: true, token, expiresAt: now + SESSION_TTL_MS });
+    return res.json({
+      ok: true,
+      source: 'dbk-auth',
+      token,
+      expiresAt: now + SESSION_TTL_MS,
+      user: MASTER_TEACHER_PROFILE,
+    });
+  });
+
+  app.post('/api/auth/login', (req, res) => {
+    const ip = req.ip || 'local';
+    const record = failedAttempts.get(ip);
+    const now = Date.now();
+    if (record && record.lockedUntil > now) {
+      const waitSec = Math.ceil((record.lockedUntil - now) / 1000);
+      return res.status(429).json({
+        ok: false,
+        source: 'dbk-auth',
+        error: `Terlalu banyak percobaan salah. Tunggu ${waitSec} detik sebelum mencoba lagi.`,
+        retryAfterSec: waitSec,
+      });
+    }
+
+    const identifier = typeof req.body?.identifier === 'string' ? req.body.identifier.trim().toLowerCase() : '';
+    const credential = typeof req.body?.credential === 'string' ? req.body.credential.trim() : '';
+
+    if (!identifier) {
+      return res.status(400).json({ ok: false, source: 'dbk-auth', error: 'Email akun guru wajib diisi.' });
+    }
+
+    const idHash = hashPassword(identifier);
+    const isMasterUser =
+      safeEqualHex(idHash, MASTER_EMAIL_HASH) ||
+      safeEqualHex(idHash, MASTER_USERNAME_HASH);
+
+    if (!isMasterUser) {
+      const nextCount = (record?.count ?? 0) + 1;
+      failedAttempts.set(ip, { count: nextCount, lockedUntil: 0 });
+      return res.status(401).json({
+        ok: false,
+        source: 'dbk-auth',
+        error: 'Email tidak terdaftar sebagai akun guru pengelola.',
+      });
+    }
+
+    const credHash = credential ? hashPassword(credential) : '';
+    const isPinMatch = credHash ? safeEqualHex(credHash, MASTER_PIN_HASH) : false;
+    const isPassMatch = credHash ? safeEqualHex(credHash, activeTeacherHash) : false;
+
+    if (!isPinMatch && !isPassMatch) {
+      const nextCount = (record?.count ?? 0) + 1;
+      if (nextCount >= MAX_FAILED) {
+        failedAttempts.set(ip, { count: 0, lockedUntil: now + LOCK_DURATION_MS });
+        return res.status(429).json({
+          ok: false,
+          source: 'dbk-auth',
+          error: 'Percobaan login salah 5 kali. Akses dikunci sementara selama 30 detik.',
+          retryAfterSec: 30,
+        });
+      }
+      failedAttempts.set(ip, { count: nextCount, lockedUntil: 0 });
+      return res.status(401).json({
+        ok: false,
+        source: 'dbk-auth',
+        error: `Kode akses atau sandi guru tidak cocok. Sisa percobaan: ${MAX_FAILED - nextCount}.`,
+      });
+    }
+
+    failedAttempts.delete(ip);
+    const token = crypto.randomBytes(32).toString('hex');
+    teacherSessions.set(token, now + SESSION_TTL_MS);
+    return res.json({
+      ok: true,
+      source: 'dbk-auth',
+      token,
+      expiresAt: now + SESSION_TTL_MS,
+      user: {
+        email: identifier,
+        name: MASTER_TEACHER_PROFILE.name,
+        role: MASTER_TEACHER_PROFILE.role,
+        institution: MASTER_TEACHER_PROFILE.institution,
+      },
+    });
   });
 
   app.get('/api/auth/check', (req, res) => {
     const token = getBearerToken(req);
-    return res.json({ ok: isTokenValid(token) });
+    return res.json({ ok: isTokenValid(token), source: 'dbk-auth' });
   });
 
   app.post('/api/auth/logout', (req, res) => {
     const token = getBearerToken(req);
     if (token) teacherSessions.delete(token);
-    return res.json({ ok: true });
+    return res.json({ ok: true, source: 'dbk-auth' });
   });
 
   app.post('/api/auth/change-password', (req, res) => {
     const token = getBearerToken(req);
     if (!isTokenValid(token)) {
-      return res.status(401).json({ ok: false, error: 'Sesi guru tidak valid.' });
+      return res.status(401).json({ ok: false, source: 'dbk-auth', error: 'Sesi guru tidak valid.' });
     }
     const currentPassword = typeof req.body?.currentPassword === 'string' ? req.body.currentPassword.trim() : '';
     const newPassword = typeof req.body?.newPassword === 'string' ? req.body.newPassword.trim() : '';
 
     if (!safeEqualHex(hashPassword(currentPassword), activeTeacherHash)) {
-      return res.status(403).json({ ok: false, error: 'Sandi lama tidak cocok.' });
+      return res.status(403).json({ ok: false, source: 'dbk-auth', error: 'Sandi lama tidak cocok.' });
     }
     if (newPassword.length < 6 || newPassword.length > 64) {
-      return res.status(400).json({ ok: false, error: 'Sandi baru minimal 6 karakter dan maksimal 64 karakter.' });
+      return res.status(400).json({ ok: false, source: 'dbk-auth', error: 'Sandi baru minimal 6 karakter dan maksimal 64 karakter.' });
     }
     activeTeacherHash = hashPassword(newPassword);
-    return res.json({ ok: true, message: 'Sandi guru berhasil diperbarui untuk sesi server ini.' });
+    return res.json({ ok: true, source: 'dbk-auth', message: 'Sandi guru berhasil diperbarui untuk sesi server ini.' });
   });
 
   // ── Real-Time AI Exam Integrity / Proctoring Endpoint ────────────────────

@@ -4,6 +4,8 @@ import {
   BookOpen,
   CheckCircle2,
   Lock,
+  LogIn,
+  LogOut,
   Moon,
   Play,
   Printer,
@@ -13,6 +15,7 @@ import {
   Star,
   Sun,
   Trophy,
+  UserCheck,
   Volume2,
 } from 'lucide-react';
 import {
@@ -37,7 +40,12 @@ import {
   SubBabData,
 } from './types';
 import { playBlockClick, speakLine, stopSpeech } from './utils/audio';
-import { checkTeacherSession, logoutTeacher } from './utils/auth';
+import {
+  checkTeacherSession,
+  getSavedTeacherAccount,
+  logoutTeacher,
+  TeacherAccountInfo,
+} from './utils/auth';
 import { SubjectIcon } from './components/SubjectIcon';
 import { VoiceGuideBar } from './components/VoiceGuideBar';
 import { TeacherAuthModal } from './components/TeacherAuthModal';
@@ -106,9 +114,11 @@ export default function App() {
     readStorage(STORAGE_KEYS.STUDENT_PROFILE, { name: '', cls: '5A' }),
   );
 
-  // Teacher Auth State (server-verified session token)
+  // Teacher Auth State (server-verified + Web Crypto resilient session)
   const [teacherAuthed, setTeacherAuthed] = useState(false);
+  const [teacherUser, setTeacherUser] = useState<TeacherAccountInfo | null>(() => getSavedTeacherAccount());
   const [authModalOpen, setAuthModalOpen] = useState(false);
+  const [authInitialTab, setAuthInitialTab] = useState<'password' | 'account'>('password');
   const pendingAuthCallbackRef = useRef<(() => void) | null>(null);
 
   // Print center target
@@ -158,7 +168,14 @@ export default function App() {
 
   // Check saved teacher token once
   useEffect(() => {
-    checkTeacherSession().then(setTeacherAuthed);
+    checkTeacherSession().then((ok) => {
+      setTeacherAuthed(ok);
+      if (ok) {
+        setTeacherUser(getSavedTeacherAccount());
+      } else {
+        setTeacherUser(null);
+      }
+    });
   }, []);
 
   // Force student right back into unfinished/locked exam after refresh!
@@ -270,11 +287,12 @@ export default function App() {
     setSettings((prev) => ({ ...prev, ...patch }));
   }
 
-  function requestTeacherAuth(callback: () => void) {
+  function requestTeacherAuth(callback: () => void, tab: 'password' | 'account' = 'password') {
     if (teacherAuthed) {
       callback();
       return;
     }
+    setAuthInitialTab(tab);
     pendingAuthCallbackRef.current = callback;
     setAuthModalOpen(true);
   }
@@ -284,14 +302,23 @@ export default function App() {
       setPrintTarget({ mapelId, subBabId });
       setScreen('print');
       window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
+    }, 'password');
   }
 
-  function openProtectedTeacher() {
+  function openProtectedTeacher(tab: 'password' | 'account' = 'password') {
     requestTeacherAuth(() => {
       setScreen('teacher');
       window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
+    }, tab);
+  }
+
+  async function handleTeacherLogout() {
+    await logoutTeacher();
+    setTeacherAuthed(false);
+    setTeacherUser(null);
+    if (screen === 'teacher' || screen === 'print') {
+      setScreen('home');
+    }
   }
 
   function bumpShuffleSeed(subBabId: string): number {
@@ -393,9 +420,22 @@ export default function App() {
               <span>Ketuk untuk Mulai Petualangan!</span>
             </button>
 
-            <p className="text-[11px] text-stone-500 dark:text-stone-400">
-              Ketukan pertama menyalakan pemandu suara <strong>{NAMA_PEMANDU}</strong> secara otomatis (sesuai aturan audio browser). {SLOGAN_LEMBAGA}.
-            </p>
+            <div className="pt-1 flex flex-col items-center gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setStarted(true);
+                  openProtectedTeacher('account');
+                }}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold text-stone-700 dark:text-stone-300 bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 border border-stone-300 dark:border-stone-700"
+              >
+                <LogIn className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />
+                <span>Login Guru / Pengawas</span>
+              </button>
+              <p className="text-[11px] text-stone-500 dark:text-stone-400">
+                Ketukan pertama menyalakan pemandu suara <strong>{NAMA_PEMANDU}</strong> secara otomatis (sesuai aturan audio browser). {SLOGAN_LEMBAGA}.
+              </p>
+            </div>
           </div>
         </div>
         <div className="grass-strip" aria-hidden="true" />
@@ -454,15 +494,48 @@ export default function App() {
             </button>
           </nav>
 
-          <div className="shrink-0">
-            <button
-              type="button"
-              onClick={openProtectedTeacher}
-              className="btn-block inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-lg bg-stone-800 hover:bg-stone-700 text-white text-xs font-bold whitespace-nowrap shrink-0"
-            >
-              <Lock className="w-3.5 h-3.5 text-amber-400" />
-              <span>{teacherAuthed ? 'Panel Guru' : 'Guru & Cetak'}</span>
-            </button>
+          <div className="shrink-0 flex items-center gap-2">
+            {!teacherAuthed ? (
+              <>
+                <button
+                  type="button"
+                  onClick={() => openProtectedTeacher('account')}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-lg border-2 border-emerald-700 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 text-xs font-bold whitespace-nowrap shrink-0"
+                >
+                  <LogIn className="w-3.5 h-3.5" />
+                  <span>Login</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => openProtectedTeacher('password')}
+                  className="btn-block inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-lg bg-stone-800 hover:bg-stone-700 text-white text-xs font-bold whitespace-nowrap shrink-0"
+                >
+                  <Lock className="w-3.5 h-3.5 text-amber-400" />
+                  <span className="hidden sm:inline">Guru &amp; Cetak</span>
+                  <span className="sm:hidden">Guru</span>
+                </button>
+              </>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  onClick={() => openProtectedTeacher('password')}
+                  className="btn-block inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold whitespace-nowrap shrink-0"
+                >
+                  <UserCheck className="w-3.5 h-3.5 text-amber-300" />
+                  <span>{teacherUser?.name ? `Panel: ${teacherUser.name.split(' ')[0]}` : 'Panel Guru'}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handleTeacherLogout}
+                  title="Keluar & Kunci Kembali Akses Guru"
+                  className="inline-flex items-center gap-1 px-2.5 py-2 min-h-[40px] rounded-lg bg-stone-100 dark:bg-stone-800 hover:bg-red-50 dark:hover:bg-red-950/40 text-stone-700 dark:text-stone-200 text-xs font-semibold whitespace-nowrap shrink-0"
+                >
+                  <LogOut className="w-3.5 h-3.5" />
+                  <span className="hidden sm:inline">Keluar</span>
+                </button>
+              </>
+            )}
           </div>
         </div>
       </header>
@@ -1021,11 +1094,7 @@ export default function App() {
           <PrintCenter
             initialMapelId={printTarget.mapelId}
             initialSubBabId={printTarget.subBabId}
-            onLockPrint={async () => {
-              await logoutTeacher();
-              setTeacherAuthed(false);
-              setScreen('home');
-            }}
+            onLockPrint={handleTeacherLogout}
             onBack={() => navigate('home')}
           />
         )}
@@ -1035,17 +1104,14 @@ export default function App() {
           <TeacherDashboard
             reports={reports}
             settings={settings}
+            teacherUser={teacherUser}
             onUpdateSettings={updateSettings}
             onClearReports={() => setReports([])}
             onOpenPrintCenter={() => {
               setPrintTarget({});
               setScreen('print');
             }}
-            onLogout={async () => {
-              await logoutTeacher();
-              setTeacherAuthed(false);
-              setScreen('home');
-            }}
+            onLogout={handleTeacherLogout}
             onBack={() => navigate('home')}
           />
         )}
@@ -1096,17 +1162,23 @@ export default function App() {
         }
       />
 
-      {/* Strict Teacher Password Modal (no hints, server hash verified) */}
+      {/* Strict Teacher Auth & Backup Account Login Modal */}
       <TeacherAuthModal
         open={authModalOpen}
-        title="Verifikasi Sandi Guru & Cetak"
-        description="Masukkan kata sandi guru untuk membuka Panel Guru, kunci jawaban, atau Pusat Cetak A4."
+        initialTab={authInitialTab}
+        title={authInitialTab === 'account' ? 'Login Akun Guru' : 'Verifikasi Guru & Pusat Cetak'}
+        description="Masuk menggunakan kata sandi guru atau login akun guru terdaftar untuk mengakses Panel Guru, kunci jawaban, dan Pusat Cetak A4."
         onClose={() => {
           setAuthModalOpen(false);
           pendingAuthCallbackRef.current = null;
         }}
-        onSuccess={() => {
+        onSuccess={(user) => {
           setTeacherAuthed(true);
+          if (user) {
+            setTeacherUser(user);
+          } else {
+            setTeacherUser(getSavedTeacherAccount());
+          }
           setAuthModalOpen(false);
           const cb = pendingAuthCallbackRef.current;
           pendingAuthCallbackRef.current = null;

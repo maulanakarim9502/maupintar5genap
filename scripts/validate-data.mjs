@@ -228,7 +228,9 @@ async function main() {
   // 2. Scan repository for plaintext teacher password leaks
   const filesToScan = [
     ...walkFiles('src'),
+    ...walkFiles('api'),
     ...walkFiles('scripts'),
+    'vercel.json',
     'server.ts',
     'index.html',
     'README.md',

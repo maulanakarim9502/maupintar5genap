@@ -10,12 +10,13 @@ import {
   Trash2,
 } from 'lucide-react';
 import { AppSettings, CompletedExamReport } from '../types';
-import { changeTeacherPassword } from '../utils/auth';
-import { NAMA_APLIKASI, NAMA_LEMBAGA } from '../config';
+import { changeTeacherPassword, TeacherAccountInfo } from '../utils/auth';
+import { NAMA_APLIKASI, NAMA_LEMBAGA, TEACHER_ACCOUNT } from '../config';
 
 interface TeacherDashboardProps {
   reports: CompletedExamReport[];
   settings: AppSettings;
+  teacherUser?: TeacherAccountInfo | null;
   onUpdateSettings: (patch: Partial<AppSettings>) => void;
   onClearReports: () => void;
   onOpenPrintCenter: () => void;
@@ -26,6 +27,7 @@ interface TeacherDashboardProps {
 export function TeacherDashboard({
   reports,
   settings,
+  teacherUser,
   onUpdateSettings,
   onClearReports,
   onOpenPrintCenter,
@@ -119,7 +121,7 @@ export function TeacherDashboard({
               Panel Guru &amp; Pengawas Ujian
             </h1>
             <p className="text-xs text-stone-500 dark:text-stone-400">
-              Laporan ujian · Analisis integritas AI · Pengaturan lockdown · Pusat Cetak A4
+              Masuk sebagai <strong className="text-emerald-700 dark:text-emerald-400">{teacherUser?.name || TEACHER_ACCOUNT.NAME}</strong> ({teacherUser?.authMethod === 'account' ? 'Login Akun Guru' : 'Verifikasi Sandi'}) · Laporan &amp; Pusat Cetak A4
             </p>
           </div>
         </div>
