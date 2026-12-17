@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420" role="img" aria-label="Membaca Piktogram &amp; Diagram Batang Data Kelas 5">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="640" height="420" rx="16" fill="#ffffff" stroke="#1c1917" stroke-width="3"/>
+  <rect x="0" y="0" width="640" height="58" rx="14" fill="#1d4ed8"/>
+  <rect x="0" y="42" width="640" height="16" fill="#1d4ed8"/>
+  <text x="24" y="30" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#ffffff">Membaca Piktogram &amp; Diagram Batang Data Kelas 5</text>
+  <text x="24" y="49" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#ecfdf5">Statistika Sederhana: Turus, Frekuensi, &amp; Modus (Matematika Bab 8)</text>
+  <line x1="70" y1="260" x2="340" y2="260" stroke="#1e293b" stroke-width="2.5"/>
+  <line x1="70" y1="90" x2="70" y2="260" stroke="#1e293b" stroke-width="2.5"/>
+  <rect x="95" y="160" width="42" height="100" fill="#10b981" stroke="#064e3b" stroke-width="1.5"/>
+  <rect x="165" y="110" width="42" height="150" fill="#f59e0b" stroke="#78350f" stroke-width="1.5"/>
+  <rect x="235" y="190" width="42" height="70" fill="#38bdf8" stroke="#0c4a6e" stroke-width="1.5"/>
+  <text x="116" y="152" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700">10</text>
+  <text x="186" y="102" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700">15</text>
+  <text x="256" y="182" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700">7</text>
+  <text x="116" y="278" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5">Pramuka</text>
+  <text x="186" y="278" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5">Futsal</text>
+  <text x="256" y="278" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5">Lukis</text>
+  <rect x="365" y="82" width="250" height="200" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+  <text x="377" y="105" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Istilah Kunci Penyajian Data</text>
+  <line x1="375" y1="112" x2="605" y2="112" stroke="#334155" stroke-width="1" stroke-opacity="0.35"/>
+  <text x="377" y="126" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">• Turus: Garis hitung (|||| + coret = 5)</text>
+  <text x="377" y="145" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">• Skala Piktogram: Misal 1 gambar ★</text>
+  <text x="377" y="164" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">  mewakili 2 atau 5 siswa.</text>
+  <text x="377" y="183" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">• Modus: Data paling sering muncul</text>
+  <text x="377" y="202" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">  (pada grafik: Futsal = 15 siswa).</text>
+  <text x="377" y="221" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">• Selisih maks–min: 15 − 7 = 8 siswa.</text>
+  <rect x="24" y="302" width="592" height="74" rx="10" fill="#ecfdf5" stroke="#047857" stroke-width="2"/>
+  <text x="36" y="325" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Ingat Selalu Kalikan Nilai Gambar pada Piktogram!</text>
+  <line x1="34" y1="332" x2="606" y2="332" stroke="#047857" stroke-width="1" stroke-opacity="0.35"/>
+  <text x="36" y="346" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">Jika 1 ikon buku mewakili 4 siswa dan ada 6 ikon buku, maka jumlah siswa = 6 × 4 = 24 orang.</text>
+  <text x="618" y="405" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#78716c">MauPintar Kelas 5 · Media Visual Edukatif</text>
+</svg>

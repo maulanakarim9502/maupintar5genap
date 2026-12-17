@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Eye,
   EyeOff,
@@ -14,9 +14,26 @@ import {
 import { TEACHER_ACCOUNT } from '../config';
 import {
   loginTeacherWithAccount,
+  loginTeacherWithGoogleToken,
   TeacherAccountInfo,
   verifyTeacherPassword,
 } from '../utils/auth';
+
+declare global {
+  interface Window {
+    google?: {
+      accounts?: {
+        id?: {
+          initialize: (cfg: {
+            client_id: string;
+            callback: (res: { credential?: string }) => void;
+          }) => void;
+          renderButton: (el: HTMLElement, opts: Record<string, unknown>) => void;
+        };
+      };
+    };
+  }
+}
 
 interface TeacherAuthModalProps {
   open: boolean;
@@ -27,6 +44,9 @@ interface TeacherAuthModalProps {
   onClose?: () => void;
   cancellable?: boolean;
 }
+
+const GOOGLE_CLIENT_ID =
+  (typeof import.meta !== 'undefined' && import.meta.env?.VITE_GOOGLE_CLIENT_ID) || '';
 
 export function TeacherAuthModal({
   open,
@@ -45,12 +65,14 @@ export function TeacherAuthModal({
   const [passLoading, setPassLoading] = useState(false);
   const [passError, setPassError] = useState<string | null>(null);
 
-  // Tab 2: Account Login State (no prefilled secrets so students cannot bypass)
+  // Tab 2: Account Login State (Google email / registered master account)
   const [identifier, setIdentifier] = useState('');
   const [credential, setCredential] = useState('');
   const [showCred, setShowCred] = useState(false);
   const [accountLoading, setAccountLoading] = useState(false);
   const [accountError, setAccountError] = useState<string | null>(null);
+
+  const googleBtnRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     if (open) {
@@ -62,6 +84,59 @@ export function TeacherAuthModal({
       setCredential('');
     }
   }, [open, initialTab]);
+
+  // Optional real Sign In With Google button if VITE_GOOGLE_CLIENT_ID is configured
+  useEffect(() => {
+    if (!open || activeTab !== 'account' || !GOOGLE_CLIENT_ID) return;
+
+    let cancelled = false;
+    const renderBtn = () => {
+      if (cancelled || !googleBtnRef.current || !window.google?.accounts?.id) return;
+      googleBtnRef.current.innerHTML = '';
+      window.google.accounts.id.initialize({
+        client_id: GOOGLE_CLIENT_ID,
+        callback: async (res) => {
+          if (!res?.credential) return;
+          setAccountLoading(true);
+          setAccountError(null);
+          const result = await loginTeacherWithGoogleToken(res.credential);
+          setAccountLoading(false);
+          if (result.ok) {
+            onSuccess(result.user);
+          } else {
+            setAccountError(result.error || 'Akun Google tidak memiliki izin guru.');
+          }
+        },
+      });
+      window.google.accounts.id.renderButton(googleBtnRef.current, {
+        theme: 'outline',
+        size: 'large',
+        width: 340,
+        text: 'signin_with',
+        locale: 'id',
+      });
+    };
+
+    if (window.google?.accounts?.id) {
+      renderBtn();
+    } else {
+      const existing = document.querySelector<HTMLScriptElement>('script[src="https://accounts.google.com/gsi/client"]');
+      if (!existing) {
+        const s = document.createElement('script');
+        s.src = 'https://accounts.google.com/gsi/client';
+        s.async = true;
+        s.defer = true;
+        s.onload = renderBtn;
+        document.head.appendChild(s);
+      } else {
+        existing.addEventListener('load', renderBtn, { once: true });
+      }
+    }
+
+    return () => {
+      cancelled = true;
+    };
+  }, [open, activeTab, onSuccess]);
 
   if (!open) return null;
 
@@ -95,7 +170,7 @@ export function TeacherAuthModal({
       setAccountError(null);
       onSuccess(result.user);
     } else {
-      setAccountError(result.error || 'Login akun guru gagal.');
+      setAccountError(result.error || 'Login akun Google gagal.');
       setCredential('');
     }
   }
@@ -180,7 +255,7 @@ export function TeacherAuthModal({
             }`}
           >
             <Users className="w-4 h-4" />
-            <span>Login Akun Guru</span>
+            <span>Login Akun Google</span>
           </button>
         </div>
 
@@ -222,7 +297,7 @@ export function TeacherAuthModal({
                 <div className="space-y-1">
                   <span>{passError}</span>
                   <p className="text-xs text-red-700 dark:text-red-400">
-                    Jika kata sandi terkendala, silakan klik tab <strong>Login Akun Guru</strong> untuk masuk memakai email guru terdaftar.
+                    Jika kata sandi terkendala, silakan klik tab <strong>Login Akun Google</strong> untuk masuk memakai akun Gmail guru terdaftar.
                   </p>
                 </div>
               </div>
@@ -237,7 +312,7 @@ export function TeacherAuthModal({
                 }}
                 className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline"
               >
-                Masuk dengan Akun Guru →
+                Login dengan Akun Google →
               </button>
               <div className="flex items-center gap-2.5 ml-auto">
                 {cancellable && onClose && (
@@ -265,99 +340,110 @@ export function TeacherAuthModal({
           </form>
         )}
 
-        {/* TAB 2: LOGIN AKUN GURU (PENGGANTI SANDI) */}
+        {/* TAB 2: LOGIN AKUN GOOGLE TERDAFTAR (PENGGANTI SANDI) */}
         {activeTab === 'account' && (
-          <form onSubmit={handleAccountSubmit} className="space-y-3.5">
+          <div className="space-y-3.5">
             <div className="p-3 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-950/60 text-xs text-stone-600 dark:text-stone-300">
               <p className="font-bold text-stone-800 dark:text-stone-100">
-                Login Pengelola: {TEACHER_ACCOUNT.NAME}
+                Akun Google Pengelola: {TEACHER_ACCOUNT.NAME}
               </p>
               <p className="mt-0.5 text-stone-500 dark:text-stone-400">
-                Gunakan email guru terdaftar (<span className="font-mono">{TEACHER_ACCOUNT.MASKED_EMAIL}</span>) beserta sandi guru atau PIN akun.
+                Masuk menggunakan akun Gmail terdaftar (<span className="font-mono">{TEACHER_ACCOUNT.MASKED_EMAIL}</span>) beserta PIN akses atau sandi guru.
               </p>
             </div>
 
-            <div>
-              <label
-                htmlFor="teacher-id-input"
-                className="block text-xs font-bold text-stone-700 dark:text-stone-300 mb-1"
-              >
-                Email Akun Guru Terdaftar
-              </label>
-              <div className="relative">
-                <Mail className="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                <input
-                  id="teacher-id-input"
-                  type="email"
-                  value={identifier}
-                  onChange={(e) => setIdentifier(e.target.value)}
-                  autoComplete="email"
-                  autoFocus
-                  placeholder="Masukkan email akun guru..."
-                  className="w-full h-11 rounded-lg border-2 border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-950 pl-9 pr-3 text-sm text-stone-900 dark:text-stone-100 focus:outline-none focus:border-emerald-700"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label
-                htmlFor="teacher-cred-input"
-                className="block text-xs font-bold text-stone-700 dark:text-stone-300 mb-1"
-              >
-                PIN Akses atau Kata Sandi Guru
-              </label>
-              <div className="relative">
-                <input
-                  id="teacher-cred-input"
-                  type={showCred ? 'text' : 'password'}
-                  value={credential}
-                  onChange={(e) => setCredential(e.target.value)}
-                  autoComplete="off"
-                  placeholder="Masukkan PIN atau sandi guru..."
-                  className="w-full h-11 rounded-lg border-2 border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-950 px-3 pr-10 text-sm text-stone-900 dark:text-stone-100 focus:outline-none focus:border-emerald-700"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowCred((v) => !v)}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-stone-500 hover:text-stone-800 dark:hover:text-stone-200"
-                  aria-label={showCred ? 'Sembunyikan' : 'Lihat'}
-                >
-                  {showCred ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                </button>
-              </div>
-            </div>
-
-            {accountError && (
-              <div className="flex items-start gap-2 rounded-lg border border-red-300 dark:border-red-800 bg-red-50 dark:bg-red-950/50 p-2.5 text-xs text-red-800 dark:text-red-300">
-                <ShieldAlert className="w-4 h-4 mt-0.5 shrink-0" />
-                <span>{accountError}</span>
+            {GOOGLE_CLIENT_ID && (
+              <div className="flex flex-col items-center gap-2 py-1">
+                <div ref={googleBtnRef} />
+                <span className="text-[11px] text-stone-400 uppercase tracking-wider font-semibold">
+                  atau verifikasi email Google
+                </span>
               </div>
             )}
 
-            <div className="flex items-center justify-end gap-2.5 pt-1">
-              {cancellable && onClose && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setIdentifier('');
-                    setCredential('');
-                    setAccountError(null);
-                    onClose();
-                  }}
-                  className="px-4 py-2.5 min-h-[44px] rounded-lg text-sm font-semibold text-stone-700 dark:text-stone-300 bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700"
+            <form onSubmit={handleAccountSubmit} className="space-y-3.5">
+              <div>
+                <label
+                  htmlFor="teacher-id-input"
+                  className="block text-xs font-bold text-stone-700 dark:text-stone-300 mb-1"
                 >
-                  Batal
-                </button>
+                  Email Akun Google (Gmail) Terdaftar
+                </label>
+                <div className="relative">
+                  <Mail className="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <input
+                    id="teacher-id-input"
+                    type="email"
+                    value={identifier}
+                    onChange={(e) => setIdentifier(e.target.value)}
+                    autoComplete="email"
+                    autoFocus
+                    placeholder="Masukkan email Gmail guru..."
+                    className="w-full h-11 rounded-lg border-2 border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-950 pl-9 pr-3 text-sm text-stone-900 dark:text-stone-100 focus:outline-none focus:border-emerald-700"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="teacher-cred-input"
+                  className="block text-xs font-bold text-stone-700 dark:text-stone-300 mb-1"
+                >
+                  PIN Akses atau Kata Sandi Guru
+                </label>
+                <div className="relative">
+                  <input
+                    id="teacher-cred-input"
+                    type={showCred ? 'text' : 'password'}
+                    value={credential}
+                    onChange={(e) => setCredential(e.target.value)}
+                    autoComplete="off"
+                    placeholder="Masukkan PIN atau sandi guru..."
+                    className="w-full h-11 rounded-lg border-2 border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-950 px-3 pr-10 text-sm text-stone-900 dark:text-stone-100 focus:outline-none focus:border-emerald-700"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowCred((v) => !v)}
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-stone-500 hover:text-stone-800 dark:hover:text-stone-200"
+                    aria-label={showCred ? 'Sembunyikan' : 'Lihat'}
+                  >
+                    {showCred ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  </button>
+                </div>
+              </div>
+
+              {accountError && (
+                <div className="flex items-start gap-2 rounded-lg border border-red-300 dark:border-red-800 bg-red-50 dark:bg-red-950/50 p-2.5 text-xs text-red-800 dark:text-red-300">
+                  <ShieldAlert className="w-4 h-4 mt-0.5 shrink-0" />
+                  <span>{accountError}</span>
+                </div>
               )}
-              <button
-                type="submit"
-                disabled={accountLoading || !identifier.trim() || !credential.trim()}
-                className="btn-block px-5 py-2.5 min-h-[44px] rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white text-sm font-bold whitespace-nowrap"
-              >
-                {accountLoading ? 'Memverifikasi...' : 'Masuk Akun Guru'}
-              </button>
-            </div>
-          </form>
+
+              <div className="flex items-center justify-end gap-2.5 pt-1">
+                {cancellable && onClose && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIdentifier('');
+                      setCredential('');
+                      setAccountError(null);
+                      onClose();
+                    }}
+                    className="px-4 py-2.5 min-h-[44px] rounded-lg text-sm font-semibold text-stone-700 dark:text-stone-300 bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700"
+                  >
+                    Batal
+                  </button>
+                )}
+                <button
+                  type="submit"
+                  disabled={accountLoading || !identifier.trim() || !credential.trim()}
+                  className="btn-block px-5 py-2.5 min-h-[44px] rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white text-sm font-bold whitespace-nowrap"
+                >
+                  {accountLoading ? 'Memverifikasi...' : 'Masuk Akun Google'}
+                </button>
+              </div>
+            </form>
+          </div>
         )}
       </div>
     </div>

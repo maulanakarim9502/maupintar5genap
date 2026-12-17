@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420" role="img" aria-label="Karya Seni Kriya 3R dari Limbah &amp; Kertas Bekas">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="640" height="420" rx="16" fill="#ffffff" stroke="#1c1917" stroke-width="3"/>
+  <rect x="0" y="0" width="640" height="58" rx="14" fill="#b45309"/>
+  <rect x="0" y="42" width="640" height="16" fill="#b45309"/>
+  <text x="24" y="30" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#ffffff">Karya Seni Kriya 3R dari Limbah &amp; Kertas Bekas</text>
+  <text x="24" y="49" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#ecfdf5">Reduce, Reuse, Recycle &amp; Teknik Bubur Kertas / Anyaman (Seni Rupa)</text>
+  <rect x="24" y="80" width="185" height="145" rx="10" fill="#ecfdf5" stroke="#047857" stroke-width="2"/>
+  <text x="36" y="103" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#0f172a">1. Reduce</text>
+  <line x1="34" y1="110" x2="199" y2="110" stroke="#047857" stroke-width="1" stroke-opacity="0.35"/>
+  <text x="36" y="124" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">Mengurangi pemakaian</text>
+  <text x="36" y="143" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">barang sekali pakai</text>
+  <text x="36" y="162" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">agar sampah berkurang.</text>
+  <rect x="227" y="80" width="185" height="145" rx="10" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+  <text x="239" y="103" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#0f172a">2. Reuse</text>
+  <line x1="237" y1="110" x2="402" y2="110" stroke="#0369a1" stroke-width="1" stroke-opacity="0.35"/>
+  <text x="239" y="124" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">Memakai ulang botol,</text>
+  <text x="239" y="143" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">kardus, atau kaleng</text>
+  <text x="239" y="162" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">menjadi pot &amp; wadah.</text>
+  <rect x="430" y="80" width="185" height="145" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="442" y="103" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#0f172a">3. Recycle</text>
+  <line x1="440" y1="110" x2="605" y2="110" stroke="#b45309" stroke-width="1" stroke-opacity="0.35"/>
+  <text x="442" y="124" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">Mendaur ulang kertas</text>
+  <text x="442" y="143" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">bekas menjadi bubur</text>
+  <text x="442" y="162" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">kertas &amp; kerajinan.</text>
+  <rect x="24" y="242" width="592" height="134" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+  <text x="36" y="265" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Langkah Membuat Bubur Kertas (Paper Mache) &amp; Anyaman Kertas</text>
+  <line x1="34" y1="272" x2="606" y2="272" stroke="#334155" stroke-width="1" stroke-opacity="0.35"/>
+  <text x="36" y="286" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">1. Sobek kecil koran/kertas bekas lalu rendam dalam air hingga lunak dan hancur.</text>
+  <text x="36" y="305" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">2. Campur lem putih / tepung tapioka agar mudah dibentuk menjadi topeng, vas, atau patung.</text>
+  <text x="36" y="324" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">3. Untuk anyaman kertas (lungsi vertikal &amp; pakan horizontal), anyam selang-seling lalu beri bingkai.</text>
+  <text x="618" y="405" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#78716c">MauPintar Kelas 5 · Media Visual Edukatif</text>
+</svg>

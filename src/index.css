@@ -133,7 +133,7 @@
   font-size: 11pt !important;
   line-height: 1.2 !important;
   color: #000000 !important;
-  background: #ffffff !important;
+  background: transparent !important;
 }
 
 .print-document h1 {
@@ -166,6 +166,7 @@
   border-collapse: collapse;
   margin: 8pt 0;
   font-size: 10.5pt !important;
+  background: transparent !important;
 }
 
 .print-document th,
@@ -177,7 +178,7 @@
 }
 
 .print-document th {
-  background-color: #efefef !important;
+  background-color: rgba(239, 239, 239, 0.72) !important;
   font-weight: 700;
 }
 
@@ -201,6 +202,7 @@
 
 .print-sheet-wrapper {
   position: relative;
+  overflow: hidden;
 }
 
 .print-watermark-fixed {
@@ -210,17 +212,12 @@
 }
 
 .print-preview-watermark {
-  position: sticky;
-  top: 38%;
-  height: 0;
-  overflow: visible;
+  position: absolute;
+  inset: 0;
   z-index: 0;
   pointer-events: none;
   user-select: none;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  overflow: hidden;
 }
 
 .print-document-layer {
@@ -241,8 +238,8 @@
     font-family: "Times New Roman", Times, serif !important;
     font-size: 11pt !important;
     line-height: 1.2 !important;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
 
   .no-print {
@@ -266,6 +263,8 @@
     margin: 0 !important;
     max-width: 100% !important;
     width: 100% !important;
+    overflow: visible !important;
+    background: transparent !important;
   }
 
   .print-preview-watermark {

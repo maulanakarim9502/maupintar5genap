@@ -39,7 +39,7 @@ import {
   CompletedExamReport,
   SubBabData,
 } from './types';
-import { playBlockClick, speakLine, stopSpeech } from './utils/audio';
+import { playBlockClick, speakLine, stopSpeech, unlockAudioEngine } from './utils/audio';
 import {
   checkTeacherSession,
   getSavedTeacherAccount,
@@ -128,10 +128,11 @@ export default function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [allDataIndex, setAllDataIndex] = useState<SubBabData[] | null>(null);
 
-  // Voice Guide queue state
-  const [voiceQueue, setVoiceQueue] = useState<VoiceScriptLine[]>([]);
+  // Voice Guide queue state (fitur tempel: langsung siap sejak masuk web!)
+  const [voiceQueue, setVoiceQueue] = useState<VoiceScriptLine[]>(SUARA_SCRIPTS.sambutan);
   const [voiceIdx, setVoiceIdx] = useState(0);
   const [isSpeaking, setIsSpeaking] = useState(false);
+  const autoDubStartedRef = useRef(false);
 
   // Sync dark mode class on <html>
   useEffect(() => {
@@ -229,6 +230,10 @@ export default function App() {
       speakLine(queue[idx].teks, {
         speed: settings.voiceSpeed,
         emosi: queue[idx].emosi,
+        onStart: () => {
+          autoDubStartedRef.current = true;
+          setIsSpeaking(true);
+        },
         onEnd: () => {
           if (idx + 1 < queue.length) {
             playQueueAt(queue, idx + 1);
@@ -252,6 +257,40 @@ export default function App() {
     },
     [settings.guideActive, playQueueAt],
   );
+
+  // Auto-play sticky dubbing immediately when entering the web (plus instant unlock on first tap)
+  useEffect(() => {
+    if (activeSession || !settings.guideActive || !settings.voiceEnabled) return;
+    if (!autoDubStartedRef.current) {
+      playQueueAt(SUARA_SCRIPTS.sambutan, 0);
+    }
+    const handleFirstGesture = () => {
+      unlockAudioEngine();
+      if (!autoDubStartedRef.current && settings.guideActive && settings.voiceEnabled) {
+        autoDubStartedRef.current = true;
+        playQueueAt(SUARA_SCRIPTS.sambutan, 0);
+      }
+    };
+    window.addEventListener('pointerdown', handleFirstGesture, { once: true, capture: true });
+    window.addEventListener('keydown', handleFirstGesture, { once: true, capture: true });
+    return () => {
+      window.removeEventListener('pointerdown', handleFirstGesture, { capture: true });
+      window.removeEventListener('keydown', handleFirstGesture, { capture: true });
+    };
+  }, [activeSession, settings.guideActive, settings.voiceEnabled, playQueueAt]);
+
+  // Speak chapter intro immediately when entering chapter view
+  useEffect(() => {
+    if (screen === 'chapter' && currentSubBab && !activeSession && settings.guideActive && settings.voiceEnabled) {
+      const introLines: VoiceScriptLine[] = [
+        { id: `intro-${currentSubBab.id}`, emosi: 'ceria', teks: currentSubBab.suaraPengantar },
+        ...SUARA_SCRIPTS.halamanMateri,
+      ];
+      setVoiceQueue(introLines);
+      playQueueAt(introLines, 0);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [screen, currentSubBab?.id]);
 
   const speakCustomLines = useCallback(
     (texts: string[]) => {
@@ -410,9 +449,11 @@ export default function App() {
             <button
               type="button"
               onClick={() => {
+                unlockAudioEngine();
                 playBlockClick(settings.sfxEnabled);
                 setStarted(true);
-                setTimeout(() => enqueueScript('sambutan'), 120);
+                autoDubStartedRef.current = true;
+                enqueueScript('sambutan');
               }}
               className="btn-block w-full inline-flex items-center justify-center gap-2.5 py-4 px-6 min-h-[54px] rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-base sm:text-lg"
             >
@@ -424,6 +465,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => {
+                  unlockAudioEngine();
                   setStarted(true);
                   openProtectedTeacher('account');
                 }}
@@ -433,12 +475,52 @@ export default function App() {
                 <span>Login Guru / Pengawas</span>
               </button>
               <p className="text-[11px] text-stone-500 dark:text-stone-400">
-                Ketukan pertama menyalakan pemandu suara <strong>{NAMA_PEMANDU}</strong> secara otomatis (sesuai aturan audio browser). {SLOGAN_LEMBAGA}.
+                Pemandu suara <strong>{NAMA_PEMANDU}</strong> siap menuntun anak secara instan tanpa menunggu loading. {SLOGAN_LEMBAGA}.
               </p>
             </div>
           </div>
         </div>
         <div className="grass-strip" aria-hidden="true" />
+        <VoiceGuideBar
+          visible={settings.guideActive}
+          isSpeaking={isSpeaking}
+          subtitle={voiceQueue[voiceIdx]?.teks ?? ''}
+          voiceEnabled={settings.voiceEnabled}
+          voiceSpeed={settings.voiceSpeed}
+          onTogglePlay={() => {
+            unlockAudioEngine();
+            if (isSpeaking) {
+              stopSpeech();
+              setIsSpeaking(false);
+            } else {
+              playQueueAt(voiceQueue, voiceIdx);
+            }
+          }}
+          onReplay={() => {
+            unlockAudioEngine();
+            playQueueAt(voiceQueue, 0);
+          }}
+          onSkip={() => {
+            unlockAudioEngine();
+            stopSpeech();
+            if (voiceIdx + 1 < voiceQueue.length) {
+              playQueueAt(voiceQueue, voiceIdx + 1);
+            } else {
+              setIsSpeaking(false);
+            }
+          }}
+          onToggleMute={() => {
+            const next = !settings.voiceEnabled;
+            if (!next) {
+              stopSpeech();
+              setIsSpeaking(false);
+            }
+            updateSettings({ voiceEnabled: next });
+          }}
+          onToggleSpeed={() =>
+            updateSettings({ voiceSpeed: settings.voiceSpeed === 'slow' ? 'normal' : 'slow' })
+          }
+        />
       </div>
     );
   }

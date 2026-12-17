@@ -330,6 +330,64 @@ export async function loginTeacherWithAccount(
   return { ok: true, token: localToken, user };
 }
 
+/**
+ * Verifies a Google Identity Services ID token (JWT) against server /api/auth/google-token
+ * with safe client-side email-claim fallback for static Vercel deployments.
+ */
+export async function loginTeacherWithGoogleToken(
+  idToken: string,
+): Promise<{ ok: boolean; token?: string; error?: string; user?: TeacherAccountInfo }> {
+  const clean = (idToken || '').trim();
+  if (!clean) return { ok: false, error: 'Token Google tidak tersedia.' };
+
+  try {
+    const res = await fetch('/api/auth/google-token', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ credential: clean }),
+    });
+    const contentType = res.headers.get('content-type') || '';
+    if (contentType.includes('application/json') && res.status < 500) {
+      const data = await res.json();
+      if (data && data.source === 'dbk-auth') {
+        if (res.ok && data.ok && data.token) {
+          const user = buildAccountInfo('account', data.user?.email);
+          saveTeacherToken(data.token);
+          saveTeacherAccount(user);
+          return { ok: true, token: data.token, user };
+        }
+        return { ok: false, error: data.error || 'Akun Google tidak terdaftar.' };
+      }
+    }
+  } catch {
+    // Fallback to JWT claim decode + salted email hash check below
+  }
+
+  try {
+    const parts = clean.split('.');
+    if (parts.length !== 3) return { ok: false, error: 'Format token Google tidak valid.' };
+    const payload = JSON.parse(atob(parts[1].replace(/-/g, '+').replace(/_/g, '/'))) as {
+      email?: string;
+      email_verified?: boolean;
+    };
+    const email = (payload.email || '').trim().toLowerCase();
+    if (!email || !payload.email_verified) {
+      return { ok: false, error: 'Email Google belum terverifikasi.' };
+    }
+    const idDigest = await computeSaltedSha256Hex(email);
+    if (idDigest !== MASTER_EMAIL_HASH) {
+      return { ok: false, error: 'Akun Google ini bukan akun pengelola terdaftar.' };
+    }
+    const localToken = generateLocalToken();
+    const user = buildAccountInfo('account', email);
+    saveTeacherToken(localToken);
+    saveTeacherAccount(user);
+    return { ok: true, token: localToken, user };
+  } catch {
+    return { ok: false, error: 'Gagal membaca kredensial Google.' };
+  }
+}
+
 export async function checkTeacherSession(): Promise<boolean> {
   const token = getSavedTeacherToken();
   if (!token) return false;

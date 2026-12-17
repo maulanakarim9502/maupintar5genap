@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420" role="img" aria-label="Jenis Sudut &amp; Pengukuran dengan Busur Derajat">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="640" height="420" rx="16" fill="#ffffff" stroke="#1c1917" stroke-width="3"/>
+  <rect x="0" y="0" width="640" height="58" rx="14" fill="#1d4ed8"/>
+  <rect x="0" y="42" width="640" height="16" fill="#1d4ed8"/>
+  <text x="24" y="30" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#ffffff">Jenis Sudut &amp; Pengukuran dengan Busur Derajat</text>
+  <text x="24" y="49" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#ecfdf5">Setiap 1 Jam Jarum Jam Membentuk Sudut 30° (Matematika Bab 6)</text>
+  <path d="M 70 210 A 110 110 0 0 1 290 210 Z" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5"/>
+  <line x1="180" y1="210" x2="180" y2="100" stroke="#b91c1c" stroke-width="2" stroke-dasharray="4,3"/>
+  <line x1="180" y1="210" x2="255" y2="128" stroke="#047857" stroke-width="2.5"/>
+  <circle cx="180" cy="210" r="4" fill="#0f172a"/>
+  <text x="64" y="228" font-family="monospace" font-size="12" font-weight="700">180°</text>
+  <text x="168" y="92" font-family="monospace" font-size="12" font-weight="700" fill="#b91c1c">90°</text>
+  <text x="282" y="228" font-family="monospace" font-size="12" font-weight="700">0°</text>
+  <text x="255" y="122" font-family="monospace" font-size="12" font-weight="700" fill="#047857">45°</text>
+  <text x="180" y="250" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0c4a6e">Busur Derajat (0° – 180°)</text>
+  <rect x="330" y="82" width="286" height="175" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="342" y="105" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Klasifikasi Besar Sudut</text>
+  <line x1="340" y1="112" x2="606" y2="112" stroke="#b45309" stroke-width="1" stroke-opacity="0.35"/>
+  <text x="342" y="126" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">• Sudut Lancip    : 0° &lt; θ &lt; 90°</text>
+  <text x="342" y="145" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">• Sudut Siku-Siku : tepat 90°</text>
+  <text x="342" y="164" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">• Sudut Tumpul    : 90° &lt; θ &lt; 180°</text>
+  <text x="342" y="183" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">• Sudut Lurus     : tepat 180°</text>
+  <text x="342" y="202" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">• Sudut Refleks   : 180° &lt; θ &lt; 360°</text>
+  <rect x="24" y="275" width="592" height="100" rx="10" fill="#ecfdf5" stroke="#047857" stroke-width="2"/>
+  <text x="36" y="298" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Sudut Terkecil Jarum Jam &amp; Sudut Segitiga</text>
+  <line x1="34" y1="305" x2="606" y2="305" stroke="#047857" stroke-width="1" stroke-opacity="0.35"/>
+  <text x="36" y="319" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">• Pukul 03.00 = 3 × 30° = 90° (Siku-siku) · Pukul 04.00 = 4 × 30° = 120° (Tumpul)</text>
+  <text x="36" y="338" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">• Jumlah 3 sudut dalam segitiga = 180° · Jumlah 4 sudut dalam segiempat = 360°</text>
+  <text x="618" y="405" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#78716c">MauPintar Kelas 5 · Media Visual Edukatif</text>
+</svg>

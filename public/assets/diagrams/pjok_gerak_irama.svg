@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420" role="img" aria-label="Aktivitas Gerak Berirama (Senam Irama)">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="640" height="420" rx="16" fill="#ffffff" stroke="#1c1917" stroke-width="3"/>
+  <rect x="0" y="0" width="640" height="58" rx="14" fill="#0f766e"/>
+  <rect x="0" y="42" width="640" height="16" fill="#0f766e"/>
+  <text x="24" y="30" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#ffffff">Aktivitas Gerak Berirama (Senam Irama)</text>
+  <text x="24" y="49" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#ecfdf5">Pola Langkah Kaki, Ayunan Lengan, &amp; Irama Ketukan (PJOK Bab 6)</text>
+  <rect x="24" y="80" width="286" height="150" rx="10" fill="#ecfdf5" stroke="#047857" stroke-width="2"/>
+  <text x="36" y="103" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Macam Langkah Kaki (Pass)</text>
+  <line x1="34" y1="110" x2="300" y2="110" stroke="#047857" stroke-width="1" stroke-opacity="0.35"/>
+  <text x="36" y="124" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">1. Langkah Biasa (Looppas)</text>
+  <text x="36" y="143" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">2. Langkah Rapat (Bijtrekpas)</text>
+  <text x="36" y="162" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">3. Langkah Keseimbangan (Balanspas)</text>
+  <text x="36" y="181" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">4. Langkah Depan (Galoppas)</text>
+  <text x="36" y="200" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">5. Langkah Samping (Zijpas)</text>
+  <rect x="330" y="80" width="286" height="150" rx="10" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+  <text x="342" y="103" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Macam Ayunan Lengan</text>
+  <line x1="340" y1="110" x2="606" y2="110" stroke="#0369a1" stroke-width="1" stroke-opacity="0.35"/>
+  <text x="342" y="124" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">• Ayunan satu lengan depan–belakang</text>
+  <text x="342" y="143" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">• Ayunan satu lengan ke samping</text>
+  <text x="342" y="162" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">• Ayunan dua lengan menyilang</text>
+  <text x="342" y="181" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">• Tumpuan lutut selalu mengeper</text>
+  <text x="342" y="200" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">  mengikuti hitungan ketukan 1–8.</text>
+  <rect x="24" y="248" width="592" height="128" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="36" y="271" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Tiga Tahap Senam &amp; Unsur Utama Gerak Berirama</text>
+  <line x1="34" y1="278" x2="606" y2="278" stroke="#b45309" stroke-width="1" stroke-opacity="0.35"/>
+  <text x="36" y="292" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">• Tahap Senam: Pemanasan (5–10 mnt) → Gerakan Inti → Pendinginan.</text>
+  <text x="36" y="311" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">• Unsur Wajib: Kelentukan, Keseimbangan, Keluwesan, Fleksibilitas, Kontinuitas, &amp; Ketepatan Irama.</text>
+  <text x="618" y="405" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#78716c">MauPintar Kelas 5 · Media Visual Edukatif</text>
+</svg>

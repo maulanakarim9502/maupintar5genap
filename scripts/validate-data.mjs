@@ -89,21 +89,33 @@ async function main() {
     if (!sb.suaraPengantar || sb.suaraPengantar.trim().length < 15) {
       errors.push(`[MATERI] ${label}: suaraPengantar kosong atau terlalu singkat`);
     }
+    if (!Array.isArray(sb.penjelasan) || sb.penjelasan.length < 2) {
+      errors.push(`[MATERI] ${label}: penjelasan wajib minimal 2 bagian terstruktur (ditemukan ${sb.penjelasan?.length ?? 0})`);
+    }
     if (!Array.isArray(sb.gambar) || sb.gambar.length < 1) {
-      warnings.push(`[MATERI] ${label}: belum memiliki metadata gambar`);
+      errors.push(`[MATERI] ${label}: wajib memiliki minimal 1 gambar/diagram`);
     } else {
+      let hasValidFile = false;
       for (const g of sb.gambar) {
         if (g.file) {
           const cleanPath = g.file.replace(/^\/+/, '');
           const publicCandidate = path.join('public', cleanPath);
           if (!fs.existsSync(cleanPath) && !fs.existsSync(publicCandidate)) {
             errors.push(`[GAMBAR] ${label}: file gambar tidak ditemukan di disk (${g.file})`);
+          } else {
+            hasValidFile = true;
           }
         }
+      }
+      if (!hasValidFile) {
+        errors.push(`[GAMBAR] ${label}: semua gambar masih bernilai null (belum terhubung file ilustrasi/diagram)`);
       }
     }
     if (!Array.isArray(sb.tabel) || sb.tabel.length < 1) {
       errors.push(`[MATERI] ${label}: wajib memiliki minimal 1 tabel terstruktur agar mudah dipelajari`);
+    }
+    if (!sb.artikelPemahaman || !Array.isArray(sb.artikelPemahaman.paragraf) || sb.artikelPemahaman.paragraf.length < 1) {
+      errors.push(`[MATERI] ${label}: wajib memiliki artikelPemahaman bacaan`);
     }
 
     // PG validation
@@ -115,7 +127,9 @@ async function main() {
 
     const keyCounts = { A: 0, B: 0, C: 0, D: 0 };
     const seenPG = new Set();
-    let stimulusCount = 0;
+    let pgHasTeks = false;
+    let pgHasTabel = false;
+    let pgHasGambar = false;
     for (const q of pgList) {
       const norm = (q.soal || '').trim().toLowerCase();
       if (!norm) errors.push(`[PG] ${label}/${q.id}: teks soal kosong`);
@@ -147,16 +161,20 @@ async function main() {
       if (q.stimulusTeks !== undefined) {
         if (typeof q.stimulusTeks !== 'string' || !q.stimulusTeks.trim()) {
           errors.push(`[STIMULUS] ${label}/${q.id}: stimulusTeks harus berupa string non-kosong`);
+        } else {
+          pgHasTeks = true;
         }
       }
       if (q.stimulusTabel !== undefined) {
         if (!Array.isArray(q.stimulusTabel.kolom) || !Array.isArray(q.stimulusTabel.baris)) {
           errors.push(`[STIMULUS] ${label}/${q.id}: stimulusTabel tidak valid`);
+        } else {
+          pgHasTabel = true;
         }
       }
-      if (q.stimulusTeks || q.stimulusTabel || q.stimulusGambar) {
-        stimulusCount++;
-        if (q.stimulusGambar?.file) {
+      if (q.stimulusGambar) {
+        pgHasGambar = true;
+        if (q.stimulusGambar.file) {
           const cleanPath = q.stimulusGambar.file.replace(/^\/+/, '');
           const publicCandidate = path.join('public', cleanPath);
           if (!fs.existsSync(cleanPath) && !fs.existsSync(publicCandidate)) {
@@ -164,6 +182,9 @@ async function main() {
           }
         }
       }
+    }
+    if (!pgHasTeks || !pgHasTabel || !pgHasGambar) {
+      errors.push(`[STIMULUS] ${label}: PG wajib punya Teks(${pgHasTeks}), Tabel(${pgHasTabel}), & Gambar(${pgHasGambar})`);
     }
 
     for (const opt of ['A', 'B', 'C', 'D']) {
@@ -182,6 +203,9 @@ async function main() {
     let skorTotal = 0;
     let tulisUlangCount = 0;
     const seenUr = new Set();
+    let urHasTeks = false;
+    let urHasTabel = false;
+    let urHasGambar = false;
     for (const u of urList) {
       const norm = (u.soal || '').trim().toLowerCase();
       if (!norm) errors.push(`[URAIAN] ${label}/${u.id}: teks soal kosong`);
@@ -194,16 +218,20 @@ async function main() {
       if (u.stimulusTeks !== undefined) {
         if (typeof u.stimulusTeks !== 'string' || !u.stimulusTeks.trim()) {
           errors.push(`[STIMULUS] ${label}/${u.id}: stimulusTeks harus berupa string non-kosong`);
+        } else {
+          urHasTeks = true;
         }
       }
       if (u.stimulusTabel !== undefined) {
         if (!Array.isArray(u.stimulusTabel.kolom) || !Array.isArray(u.stimulusTabel.baris)) {
           errors.push(`[STIMULUS] ${label}/${u.id}: stimulusTabel tidak valid`);
+        } else {
+          urHasTabel = true;
         }
       }
-      if (u.stimulusTeks || u.stimulusTabel || u.stimulusGambar) {
-        stimulusCount++;
-        if (u.stimulusGambar?.file) {
+      if (u.stimulusGambar) {
+        urHasGambar = true;
+        if (u.stimulusGambar.file) {
           const cleanPath = u.stimulusGambar.file.replace(/^\/+/, '');
           const publicCandidate = path.join('public', cleanPath);
           if (!fs.existsSync(cleanPath) && !fs.existsSync(publicCandidate)) {
@@ -213,8 +241,8 @@ async function main() {
       }
     }
 
-    if (stimulusCount < 3) {
-      errors.push(`[STIMULUS] ${label}: wajib memiliki minimal 3 soal berbasis bacaan/tabel/gambar (ditemukan ${stimulusCount})`);
+    if (!urHasTeks || !urHasTabel || !urHasGambar) {
+      errors.push(`[STIMULUS] ${label}: Uraian wajib punya Teks(${urHasTeks}), Tabel(${urHasTabel}), & Gambar(${urHasGambar})`);
     }
 
     if (skorTotal !== 100) {

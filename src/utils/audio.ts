@@ -1,4 +1,19 @@
 let audioCtx: AudioContext | null = null;
+let cachedVoices: SpeechSynthesisVoice[] = [];
+
+function refreshVoices() {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+  try {
+    cachedVoices = window.speechSynthesis.getVoices();
+  } catch {
+    cachedVoices = [];
+  }
+}
+
+if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+  refreshVoices();
+  window.speechSynthesis.addEventListener?.('voiceschanged', refreshVoices);
+}
 
 function getAudioCtx(): AudioContext | null {
   if (typeof window === 'undefined') return null;
@@ -9,6 +24,20 @@ function getAudioCtx(): AudioContext | null {
     audioCtx.resume().catch(() => {});
   }
   return audioCtx;
+}
+
+export function unlockAudioEngine() {
+  getAudioCtx();
+  refreshVoices();
+  if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+    try {
+      if (window.speechSynthesis.paused) {
+        window.speechSynthesis.resume();
+      }
+    } catch {
+      // ignore
+    }
+  }
 }
 
 export function playBlockClick(enabled: boolean) {
@@ -79,7 +108,7 @@ export function playSuccessChime(enabled: boolean) {
 
 export function pickIndonesianVoice(): SpeechSynthesisVoice | null {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return null;
-  const voices = window.speechSynthesis.getVoices();
+  const voices = cachedVoices.length ? cachedVoices : window.speechSynthesis.getVoices();
   if (!voices.length) return null;
   const exactId = voices.find((v) => v.lang.toLowerCase() === 'id-id' && /google|gadis|ardi|damayanti/i.test(v.name));
   if (exactId) return exactId;
@@ -91,7 +120,11 @@ export function pickIndonesianVoice(): SpeechSynthesisVoice | null {
 
 export function stopSpeech() {
   if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-    window.speechSynthesis.cancel();
+    try {
+      window.speechSynthesis.cancel();
+    } catch {
+      // ignore
+    }
   }
 }
 
@@ -100,6 +133,7 @@ export function speakLine(
   options: {
     speed: 'slow' | 'normal';
     emosi?: 'ceria' | 'tenang' | 'penasaran' | 'semangat' | 'lembut';
+    onStart?: () => void;
     onEnd?: () => void;
     onError?: () => void;
   },
@@ -108,26 +142,34 @@ export function speakLine(
     options.onEnd?.();
     return;
   }
-  window.speechSynthesis.cancel();
-  const utter = new SpeechSynthesisUtterance(text);
-  utter.lang = 'id-ID';
-  const voice = pickIndonesianVoice();
-  if (voice) utter.voice = voice;
+  try {
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'id-ID';
+    const voice = pickIndonesianVoice();
+    if (voice) utter.voice = voice;
 
-  const baseRate = options.speed === 'slow' ? 0.84 : 0.99;
-  const emotionTune: Record<string, { pitch: number; rateOffset: number }> = {
-    ceria: { pitch: 1.32, rateOffset: 0.03 },
-    semangat: { pitch: 1.38, rateOffset: 0.05 },
-    penasaran: { pitch: 1.28, rateOffset: 0 },
-    tenang: { pitch: 1.2, rateOffset: -0.04 },
-    lembut: { pitch: 1.18, rateOffset: -0.06 },
-  };
-  const tune = emotionTune[options.emosi ?? 'ceria'];
-  utter.pitch = tune.pitch;
-  utter.rate = Math.max(0.7, Math.min(1.3, baseRate + tune.rateOffset));
-  utter.volume = 1;
+    const baseRate = options.speed === 'slow' ? 0.84 : 0.99;
+    const emotionTune: Record<string, { pitch: number; rateOffset: number }> = {
+      ceria: { pitch: 1.32, rateOffset: 0.03 },
+      semangat: { pitch: 1.38, rateOffset: 0.05 },
+      penasaran: { pitch: 1.28, rateOffset: 0 },
+      tenang: { pitch: 1.2, rateOffset: -0.04 },
+      lembut: { pitch: 1.18, rateOffset: -0.06 },
+    };
+    const tune = emotionTune[options.emosi ?? 'ceria'];
+    utter.pitch = tune.pitch;
+    utter.rate = Math.max(0.7, Math.min(1.3, baseRate + tune.rateOffset));
+    utter.volume = 1;
 
-  utter.onend = () => options.onEnd?.();
-  utter.onerror = () => options.onError?.();
-  window.speechSynthesis.speak(utter);
+    utter.onstart = () => options.onStart?.();
+    utter.onend = () => options.onEnd?.();
+    utter.onerror = () => options.onError?.();
+    window.speechSynthesis.speak(utter);
+    if (window.speechSynthesis.paused) {
+      window.speechSynthesis.resume();
+    }
+  } catch {
+    options.onError?.();
+  }
 }

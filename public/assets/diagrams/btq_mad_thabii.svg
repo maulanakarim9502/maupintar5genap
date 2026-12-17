@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420" role="img" aria-label="Hukum Bacaan Mad Thabi’i (Asli) &amp; Mad Far’i (Cabang)">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="640" height="420" rx="16" fill="#ffffff" stroke="#1c1917" stroke-width="3"/>
+  <rect x="0" y="0" width="640" height="58" rx="14" fill="#065f46"/>
+  <rect x="0" y="42" width="640" height="16" fill="#065f46"/>
+  <text x="24" y="30" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#ffffff">Hukum Bacaan Mad Thabi’i (Asli) &amp; Mad Far’i (Cabang)</text>
+  <text x="24" y="49" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#ecfdf5">Panjang Bacaan 2 Harakat, 4–5 Harakat, &amp; 6 Harakat (BTQ Bab 2)</text>
+  <rect x="24" y="80" width="286" height="148" rx="10" fill="#ecfdf5" stroke="#047857" stroke-width="2"/>
+  <text x="36" y="103" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Mad Thabi’i (Panjang 2 Harakat)</text>
+  <line x1="34" y1="110" x2="300" y2="110" stroke="#047857" stroke-width="1" stroke-opacity="0.35"/>
+  <text x="36" y="124" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">1. Fathah bertemu Alif mati ( ـَ ا )</text>
+  <text x="36" y="143" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">   Contoh: قَالَ ، كَانَ</text>
+  <text x="36" y="162" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">2. Kasrah bertemu Ya sukun ( ـِ يْ )</text>
+  <text x="36" y="181" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">   Contoh: قِيْلَ ، فِيْهَا</text>
+  <text x="36" y="200" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">3. Dhammah bertemu Wawu sukun ( ـُ وْ )</text>
+  <rect x="330" y="80" width="286" height="148" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="342" y="103" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Mad Far’i (Cabang karena Hamzah/Sukun)</text>
+  <line x1="340" y1="110" x2="606" y2="110" stroke="#b45309" stroke-width="1" stroke-opacity="0.35"/>
+  <text x="342" y="124" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">• Mad Wajib Muttashil: Hamzah 1 kata</text>
+  <text x="342" y="143" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">  → dibaca panjang 4–5 harakat.</text>
+  <text x="342" y="162" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">• Mad Jaiz Munfashil: Hamzah lain kata</text>
+  <text x="342" y="181" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">  → dibaca panjang 2, 4, atau 5 harakat.</text>
+  <text x="342" y="200" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">• Mad ‘Aridh Lissukun: Waqaf di akhir ayat.</text>
+  <rect x="24" y="244" width="592" height="132" rx="10" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+  <text x="36" y="267" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Mad Lazim (6 Harakat) &amp; Latihan Surah Pendek</text>
+  <line x1="34" y1="274" x2="606" y2="274" stroke="#0369a1" stroke-width="1" stroke-opacity="0.35"/>
+  <text x="36" y="288" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">• Mad Lazim Mutsaqqal Kilmi: Mad bertemu huruf bertasydid dalam 1 kata (وَلَا الضَّالِّينَ — 6 harakat).</text>
+  <text x="36" y="307" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">• Perhatikan beda ketukan 2 harakat (1 ayunan lembut) vs 4–6 harakat saat tadarus Al-Qur’an.</text>
+  <text x="618" y="405" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#78716c">MauPintar Kelas 5 · Media Visual Edukatif</text>
+</svg>

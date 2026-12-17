@@ -212,6 +212,59 @@ async function startServer() {
     });
   });
 
+  app.post('/api/auth/google-token', async (req, res) => {
+    const credential = typeof req.body?.credential === 'string' ? req.body.credential.trim() : '';
+    if (!credential) {
+      return res.status(400).json({ ok: false, source: 'dbk-auth', error: 'Token Google tidak valid.' });
+    }
+    try {
+      const verifyRes = await fetch(
+        `https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(credential)}`,
+      );
+      if (!verifyRes.ok) {
+        return res.status(401).json({ ok: false, source: 'dbk-auth', error: 'Token Google gagal diverifikasi.' });
+      }
+      const info = (await verifyRes.json()) as {
+        email?: string;
+        email_verified?: string | boolean;
+        name?: string;
+      };
+      const email = (info.email || '').trim().toLowerCase();
+      const emailVerified = info.email_verified === true || info.email_verified === 'true';
+      const idHash = hashPassword(email);
+      const isMaster = safeEqualHex(idHash, MASTER_EMAIL_HASH);
+
+      if (!email || !emailVerified || !isMaster) {
+        return res.status(403).json({
+          ok: false,
+          source: 'dbk-auth',
+          error: 'Akun Google ini tidak terdaftar sebagai guru pengelola MauPintar.',
+        });
+      }
+
+      const token = crypto.randomBytes(32).toString('hex');
+      teacherSessions.set(token, Date.now() + SESSION_TTL_MS);
+      return res.json({
+        ok: true,
+        source: 'dbk-auth',
+        token,
+        expiresAt: Date.now() + SESSION_TTL_MS,
+        user: {
+          email,
+          name: info.name || MASTER_TEACHER_PROFILE.name,
+          role: MASTER_TEACHER_PROFILE.role,
+          institution: MASTER_TEACHER_PROFILE.institution,
+        },
+      });
+    } catch {
+      return res.status(502).json({
+        ok: false,
+        source: 'dbk-auth',
+        error: 'Gagal menghubungi server verifikasi Google.',
+      });
+    }
+  });
+
   app.get('/api/auth/check', (req, res) => {
     const token = getBearerToken(req);
     return res.json({ ok: isTokenValid(token), source: 'dbk-auth' });

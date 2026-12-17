@@ -1,4 +1,5 @@
 import { SubBabData } from '../types';
+import { enrichLiteracyAndKnowledge } from './literacyStimulusEnricher';
 
 export interface SiberExtra {
   artikelPemahaman: {
@@ -914,31 +915,32 @@ const SIBER_MAP: Record<string, SiberExtra> = {
 
 export function enrichSubBabWithSiber(sb: SubBabData): SubBabData {
   const extra = SIBER_MAP[sb.id];
-  if (extra) {
-    return {
-      ...sb,
-      artikelPemahaman: sb.artikelPemahaman ?? extra.artikelPemahaman,
-      aktivitasSiber: sb.aktivitasSiber ?? extra.aktivitasSiber,
-    };
-  }
-  return {
-    ...sb,
-    artikelPemahaman: sb.artikelPemahaman ?? {
-      judul: `Artikel Pemahaman: Menguasai ${sb.babJudul}`,
-      paragraf: [
-        sb.pengertian,
-        `Dengan memahami contoh nyata di sekitar ${sb.subBabJudul} dan mengulang hafalan inti, kamu akan lebih mudah menguasai soal latihan pilihan ganda maupun uraian.`,
-      ],
-    },
-    aktivitasSiber: sb.aktivitasSiber ?? {
-      profilP5: ['Bernalar Kritis', 'Mandiri'],
-      tugasMandiri: [
-        `Tuliskan kembali pengertian dan 3 contoh nyata dari materi ${sb.babJudul} di buku catatanmu.`,
-        'Kerjakan soal uraian hafalan secara mandiri tanpa melihat buku.',
-      ],
-      tugasKelompok: `Diskusikan bersama kelompok belajarmu bagian paling menarik dari bab ${sb.babJudul}.`,
-      perbaikan: 'Pelajari kembali bagian Kotak Hafalkan lalu coba jelaskan kembali dengan bahasamu sendiri.',
-      pengayaan: 'Buatlah 2 pertanyaan tambahan beserta kunci jawabannya terkait penerapan materi dalam kehidupan sehari-hari.',
-    },
-  };
+  const withSiber: SubBabData = extra
+    ? {
+        ...sb,
+        artikelPemahaman: sb.artikelPemahaman ?? extra.artikelPemahaman,
+        aktivitasSiber: sb.aktivitasSiber ?? extra.aktivitasSiber,
+      }
+    : {
+        ...sb,
+        artikelPemahaman: sb.artikelPemahaman ?? {
+          judul: `Artikel Pemahaman: Menguasai ${sb.babJudul}`,
+          paragraf: [
+            sb.pengertian,
+            `Dengan memahami contoh nyata di sekitar ${sb.subBabJudul} dan mengulang hafalan inti, kamu akan lebih mudah menguasai soal latihan pilihan ganda maupun uraian.`,
+          ],
+        },
+        aktivitasSiber: sb.aktivitasSiber ?? {
+          profilP5: ['Bernalar Kritis', 'Mandiri'],
+          tugasMandiri: [
+            `Tuliskan kembali pengertian dan 3 contoh nyata dari materi ${sb.babJudul} di buku catatanmu.`,
+            'Kerjakan soal uraian hafalan secara mandiri tanpa melihat buku.',
+          ],
+          tugasKelompok: `Diskusikan bersama kelompok belajarmu bagian paling menarik dari bab ${sb.babJudul}.`,
+          perbaikan: 'Pelajari kembali bagian Kotak Hafalkan lalu coba jelaskan kembali dengan bahasamu sendiri.',
+          pengayaan: 'Buatlah 2 pertanyaan tambahan beserta kunci jawabannya terkait penerapan materi dalam kehidupan sehari-hari.',
+        },
+      };
+
+  return enrichLiteracyAndKnowledge(withSiber);
 }

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420" role="img" aria-label="Renang Gaya Dada &amp; Keselamatan di Kolam Air">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="640" height="420" rx="16" fill="#ffffff" stroke="#1c1917" stroke-width="3"/>
+  <rect x="0" y="0" width="640" height="58" rx="14" fill="#0369a1"/>
+  <rect x="0" y="42" width="640" height="16" fill="#0369a1"/>
+  <text x="24" y="30" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#ffffff">Renang Gaya Dada &amp; Keselamatan di Kolam Air</text>
+  <text x="24" y="49" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#ecfdf5">Koordinasi Meluncur, Kayuhan Kaki–Tangan, &amp; Napas (PJOK Bab 7)</text>
+  <rect x="24" y="80" width="286" height="150" rx="10" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+  <text x="36" y="103" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#0f172a">4 Gerak Dasar Renang Gaya Dada</text>
+  <line x1="34" y1="110" x2="300" y2="110" stroke="#0369a1" stroke-width="1" stroke-opacity="0.35"/>
+  <text x="36" y="124" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">1. Meluncur sejajar permukaan air</text>
+  <text x="36" y="143" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">2. Gerak tungkai: tekuk – tendang</text>
+  <text x="36" y="162" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">   ke belakang samping – rapatkan</text>
+  <text x="36" y="181" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">3. Ayunan kedua lengan keluar–dalam</text>
+  <text x="36" y="200" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">4. Pengambilan napas saat kepala naik</text>
+  <rect x="330" y="80" width="286" height="150" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="342" y="103" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Aturan Keselamatan di Air</text>
+  <line x1="340" y1="110" x2="606" y2="110" stroke="#b91c1c" stroke-width="1" stroke-opacity="0.35"/>
+  <text x="342" y="124" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">✓ Pemanasan agar tidak kram otot</text>
+  <text x="342" y="143" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">✓ Pakai kacamata &amp; baju renang</text>
+  <text x="342" y="162" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">✓ Patuhi batas kolam dangkal</text>
+  <text x="342" y="181" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">✗ Dilarang berlari di pinggir kolam</text>
+  <text x="342" y="200" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">✗ Dilarang mendorong teman ke air</text>
+  <rect x="24" y="248" width="592" height="128" rx="10" fill="#ecfdf5" stroke="#047857" stroke-width="2"/>
+  <text x="36" y="271" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Cara Pengambilan Napas yang Benar</text>
+  <line x1="34" y1="278" x2="606" y2="278" stroke="#047857" stroke-width="1" stroke-opacity="0.35"/>
+  <text x="36" y="292" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">Tarik napas melalui MULUT saat kepala terangkat ke atas permukaan air,</text>
+  <text x="36" y="311" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">lalu keluarkan udara perlahan melalui hidung/mulut di dalam air saat meluncur.</text>
+  <text x="618" y="405" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#78716c">MauPintar Kelas 5 · Media Visual Edukatif</text>
+</svg>

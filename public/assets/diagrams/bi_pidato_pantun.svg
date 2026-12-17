@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420" role="img" aria-label="Pantun Nasihat, Imbuhan ter-, &amp; Naskah Pidato">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="640" height="420" rx="16" fill="#ffffff" stroke="#1c1917" stroke-width="3"/>
+  <rect x="0" y="0" width="640" height="58" rx="14" fill="#0369a1"/>
+  <rect x="0" y="42" width="640" height="16" fill="#0369a1"/>
+  <text x="24" y="30" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#ffffff">Pantun Nasihat, Imbuhan ter-, &amp; Naskah Pidato</text>
+  <text x="24" y="49" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#ecfdf5">Berani Berbicara Santun &amp; Menolak Perundungan (Bahasa Indonesia Bab 8)</text>
+  <rect x="24" y="78" width="286" height="148" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="36" y="101" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Ciri Pantun Nasihat (4 Baris)</text>
+  <line x1="34" y1="108" x2="300" y2="108" stroke="#b45309" stroke-width="1" stroke-opacity="0.35"/>
+  <text x="36" y="122" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">• 1 bait terdiri dari 4 baris</text>
+  <text x="36" y="141" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">• Baris 1–2 = Sampiran · Baris 3–4 = Isi</text>
+  <text x="36" y="160" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">• Bersajak / berima silang a–b–a–b</text>
+  <text x="36" y="179" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">• Tiap baris terdiri 8–12 suku kata</text>
+  <text x="36" y="198" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">• Berisi pesan persahabatan &amp; kebaikan</text>
+  <rect x="330" y="78" width="286" height="148" rx="10" fill="#ecfdf5" stroke="#047857" stroke-width="2"/>
+  <text x="342" y="101" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Susunan Pidato Runtut</text>
+  <line x1="340" y1="108" x2="606" y2="108" stroke="#047857" stroke-width="1" stroke-opacity="0.35"/>
+  <text x="342" y="122" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">1. Salam Pembuka &amp; Sapaan hormat</text>
+  <text x="342" y="141" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">2. Pendahuluan (Ajakan bersyukur)</text>
+  <text x="342" y="160" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">3. Isi Pidato (Fakta, pesan anti-bullying)</text>
+  <text x="342" y="179" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">4. Penutup (Kesimpulan, permintaan maaf)</text>
+  <text x="342" y="198" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">5. Salam Penutup yang santun</text>
+  <rect x="24" y="242" width="592" height="134" rx="10" fill="#f3e8ff" stroke="#6d28d9" stroke-width="2"/>
+  <text x="36" y="265" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Makna Awalan ter- &amp; Kalimat Saran</text>
+  <line x1="34" y1="272" x2="606" y2="272" stroke="#6d28d9" stroke-width="1" stroke-opacity="0.35"/>
+  <text x="36" y="286" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">• Paling (tertinggi) · Tidak sengaja (terjatuh) · Dapat di- (terbaca) · Keadaan (terkunci).</text>
+  <text x="36" y="305" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">• Kalimat saran santun memakai kata "sebaiknya", "hendaknya", atau "alangkah baiknya".</text>
+  <text x="36" y="324" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">• Hentikan perundungan (verbal, fisik, maupun siber) demi kelas yang aman dan ramah!</text>
+  <text x="618" y="405" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#78716c">MauPintar Kelas 5 · Media Visual Edukatif</text>
+</svg>

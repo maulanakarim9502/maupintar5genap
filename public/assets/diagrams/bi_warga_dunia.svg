@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420" role="img" aria-label="Cerdas Digital: Singkatan, Akronim, Fakta vs Opini">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="640" height="420" rx="16" fill="#ffffff" stroke="#1c1917" stroke-width="3"/>
+  <rect x="0" y="0" width="640" height="58" rx="14" fill="#0369a1"/>
+  <rect x="0" y="42" width="640" height="16" fill="#0369a1"/>
+  <text x="24" y="30" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#ffffff">Cerdas Digital: Singkatan, Akronim, Fakta vs Opini</text>
+  <text x="24" y="49" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#ecfdf5">Literasi Informasi &amp; Menulis Surel Santun (Bahasa Indonesia Bab 5)</text>
+  <rect x="24" y="78" width="286" height="138" rx="10" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+  <text x="36" y="101" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Singkatan vs Akronim</text>
+  <line x1="34" y1="108" x2="300" y2="108" stroke="#0369a1" stroke-width="1" stroke-opacity="0.35"/>
+  <text x="36" y="122" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">Singkatan: Dieja huruf per huruf</text>
+  <text x="36" y="141" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">  Contoh: SDN, KTP, Yth., dkk., hlm.</text>
+  <text x="36" y="160" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">Akronim: Dilafalkan seperti kata</text>
+  <text x="36" y="179" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">  Contoh: daring, luring, puskesmas,</text>
+  <text x="36" y="198" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">  posyandu, surel (surat elektronik).</text>
+  <rect x="330" y="78" width="286" height="138" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="342" y="101" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Memilah Fakta vs Opini</text>
+  <line x1="340" y1="108" x2="606" y2="108" stroke="#b45309" stroke-width="1" stroke-opacity="0.35"/>
+  <text x="342" y="122" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">Fakta: Data nyata dapat dibuktikan</text>
+  <text x="342" y="141" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">  Contoh: "Harga Rp15.000, berat 250 g."</text>
+  <text x="342" y="160" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">Opini: Pendapat atau kalimat pujian</text>
+  <text x="342" y="179" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">  Contoh: "Renyahnya paling lezat</text>
+  <text x="342" y="198" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">  sedunia!"</text>
+  <rect x="24" y="234" width="592" height="142" rx="10" fill="#ecfdf5" stroke="#047857" stroke-width="2"/>
+  <text x="36" y="257" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Struktur &amp; Etika Menulis Surel (Email) Santun ke Guru</text>
+  <line x1="34" y1="264" x2="606" y2="264" stroke="#047857" stroke-width="1" stroke-opacity="0.35"/>
+  <text x="36" y="278" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">1. Alamat Tujuan (Kepada) &amp; Subjek singkat jelas (misal: Tugas IPA Kelas 5A).</text>
+  <text x="36" y="297" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">2. Salam pembuka sopan ("Selamat pagi, Ibu Guru..."), isi ringkas, identitas siswa.</text>
+  <text x="36" y="316" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">3. Kalimat penutup santun &amp; salam. Jangan pernah membagikan kata sandi kepada siapa pun!</text>
+  <text x="618" y="405" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#78716c">MauPintar Kelas 5 · Media Visual Edukatif</text>
+</svg>

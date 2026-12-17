@@ -33,7 +33,7 @@ function PrintQuestionStimulus({
 }) {
   if (!stimulusTeks && !stimulusTabel && !stimulusGambar) return null;
   return (
-    <div style={{ border: '0.8pt solid #555', padding: '5pt 7pt', margin: '3pt 0 5pt 0', backgroundColor: '#fafafa' }}>
+    <div style={{ border: '0.8pt solid #555', padding: '5pt 7pt', margin: '3pt 0 5pt 0', backgroundColor: 'rgba(250, 250, 250, 0.72)' }}>
       {stimulusTeks && (
         <div style={{ fontSize: '10pt', marginBottom: stimulusTabel || stimulusGambar ? '4pt' : 0, whiteSpace: 'pre-line' }}>
           <strong>Bacaan:</strong> {stimulusTeks}
@@ -314,43 +314,44 @@ export function PrintCenter({ initialMapelId, initialSubBabId, onLockPrint, onBa
             <span className="font-sans">Tip: Di dialog cetak browser, pilih "Simpan sebagai PDF" &amp; ukuran A4</span>
           </div>
 
-          {/* Live Screen Preview Watermark */}
-          <div className="print-preview-watermark" aria-hidden="true">
-            <img
-              src={LOGO_URL}
-              alt=""
-              style={{ width: '170pt', height: '170pt', objectFit: 'contain', opacity: 0.075 }}
-            />
-            <div
-              style={{
-                fontSize: '9pt',
-                fontWeight: 700,
-                letterSpacing: '0.16em',
-                color: '#000',
-                opacity: 0.085,
-                transform: 'rotate(-20deg)',
-                marginTop: '6pt',
-              }}
-            >
-              DOKUMEN ASLI · {NAMA_LEMBAGA.toUpperCase()} · DILARANG MENGGANDAKAN
-            </div>
-          </div>
+          {/* Live Screen Preview Watermark (Tiled + Centered Logo Background across entire sheet) */}
+          <div
+            className="print-preview-watermark"
+            aria-hidden="true"
+            style={{
+              backgroundImage: `url(${LOGO_URL})`,
+              backgroundRepeat: 'repeat',
+              backgroundSize: '185pt 185pt',
+              backgroundPosition: 'center center',
+              opacity: 0.085,
+            }}
+          />
 
           {/* Repeating Fixed Watermark on Every Printed A4 Page */}
-          <div className="print-watermark-fixed" aria-hidden="true">
+          <div
+            className="print-watermark-fixed"
+            aria-hidden="true"
+            style={{
+              backgroundImage: `url(${LOGO_URL})`,
+              backgroundRepeat: 'repeat',
+              backgroundSize: '180pt 180pt',
+              backgroundPosition: 'center center',
+              opacity: 0.08,
+            }}
+          >
             <img
               src={LOGO_URL}
               alt=""
-              style={{ width: '190pt', height: '190pt', objectFit: 'contain', opacity: 0.085 }}
+              style={{ width: '210pt', height: '210pt', objectFit: 'contain', opacity: 0.85 }}
             />
             <div
               style={{
-                fontSize: '10pt',
+                fontSize: '10.5pt',
                 fontWeight: 700,
                 letterSpacing: '0.18em',
                 color: '#000',
-                opacity: 0.09,
-                transform: 'rotate(-22deg)',
+                opacity: 0.9,
+                transform: 'rotate(-20deg)',
                 marginTop: '10pt',
                 textAlign: 'center',
               }}
@@ -368,10 +369,10 @@ export function PrintCenter({ initialMapelId, initialSubBabId, onLockPrint, onBa
                   <div style={{ flex: 1 }}>
                     <div style={{ fontSize: '12pt', fontWeight: 700, textTransform: 'uppercase' }}>{schoolName}</div>
                     <div style={{ fontSize: '9.5pt' }}>
-                      {NAMA_APLIKASI} — {JENJANG} · {KURIKULUM_LABEL}
+                      {NAMA_APLIKASI} — {JENJANG}
                     </div>
                     <div style={{ fontSize: '9pt' }}>
-                      {doc.modulPorong} · Bab {doc.babNo}: {doc.babJudul}
+                      {doc.mapelNama} · Bab {doc.babNo}: {doc.babJudul}
                     </div>
                   </div>
                   <div style={{ border: '1px solid #000', padding: '3pt 6pt', textAlign: 'center', fontSize: '8pt', fontWeight: 700, lineHeight: 1.2 }}>
@@ -380,36 +381,24 @@ export function PrintCenter({ initialMapelId, initialSubBabId, onLockPrint, onBa
                   </div>
                 </div>
 
-                {/* Paket Cover & Identitas Modul SIBER + Dimensi P5 */}
+                {/* Paket Cover & Tujuan Pembelajaran (TP) */}
                 {printKind === 'paket' && (
-                  <div className="avoid-break" style={{ marginBottom: '12pt', padding: '9pt', border: '1.5px solid #000' }}>
+                  <div className="avoid-break" style={{ marginBottom: '12pt', padding: '9pt', border: '1.5px solid #000', backgroundColor: 'rgba(255,255,255,0.68)' }}>
                     <h1 style={{ textAlign: 'center', margin: '0 0 3pt 0' }}>
-                      MODUL PENDAMPING BELAJAR (GAYA SIBER) — BAB {doc.babNo}: {doc.babJudul.toUpperCase()}
+                      MODUL BELAJAR LENGKAP — BAB {doc.babNo}: {doc.babJudul.toUpperCase()}
                     </h1>
                     <p style={{ textAlign: 'center', fontSize: '9.5pt', margin: '0 0 6pt 0' }}>
                       Metode Belajar: Baca Artikel → Pahami Inti → Hafalkan → Tulis Ulang → Uji Kompetensi Mandiri
                     </p>
-                    {doc.aktivitasSiber && doc.aktivitasSiber.profilP5.length > 0 && (
-                      <div style={{ fontSize: '9.5pt', borderTop: '1px solid #000', borderBottom: '1px solid #000', padding: '3pt 4pt', marginBottom: '6pt' }}>
-                        <strong>Dimensi Profil Pelajar Pancasila (P5):</strong> {doc.aktivitasSiber.profilP5.join(' · ')}
-                      </div>
-                    )}
-                    <table>
-                      <thead>
-                        <tr>
-                          <th style={{ width: '26%' }}>Sub Bab</th>
-                          <th style={{ width: '37%' }}>Capaian Pembelajaran (CP)</th>
-                          <th style={{ width: '37%' }}>Tujuan Pembelajaran (ATP)</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr>
-                          <td>{doc.subBabJudul}</td>
-                          <td>{doc.cp.join(' ')}</td>
-                          <td>{doc.atp.join(' ')}</td>
-                        </tr>
-                      </tbody>
-                    </table>
+                    <div style={{ fontSize: '10pt', borderTop: '1px solid #000', paddingTop: '5pt' }}>
+                      <strong>Tujuan Pembelajaran (TP):</strong> {doc.atp.join(' ')}
+                    </div>
+                  </div>
+                )}
+
+                {printKind === 'materi' && (
+                  <div className="avoid-break" style={{ marginBottom: '10pt', padding: '6pt 9pt', border: '1px solid #000', backgroundColor: 'rgba(255,255,255,0.68)', fontSize: '10pt' }}>
+                    <strong>Tujuan Pembelajaran (TP):</strong> {doc.atp.join(' ')}
                   </div>
                 )}
 
@@ -445,7 +434,7 @@ export function PrintCenter({ initialMapelId, initialSubBabId, onLockPrint, onBa
                       </div>
                     )}
 
-                    <div className="avoid-break" style={{ border: '1px solid #000', padding: '7pt 9pt', margin: '8pt 0', backgroundColor: '#f7f7f7' }}>
+                    <div className="avoid-break" style={{ border: '1px solid #000', padding: '7pt 9pt', margin: '8pt 0', backgroundColor: 'rgba(247, 247, 247, 0.72)' }}>
                       <strong>PENGERTIAN:</strong>
                       <p style={{ margin: '3pt 0 0 0' }}>{doc.pengertian}</p>
                     </div>
@@ -574,10 +563,7 @@ export function PrintCenter({ initialMapelId, initialSubBabId, onLockPrint, onBa
                         ))}
                       </ul>
                       <p style={{ fontSize: '9.5pt', marginTop: '6pt' }}>
-                        <strong>Tahukah Kamu?</strong> {doc.tahukahKamu}
-                      </p>
-                      <p style={{ fontSize: '9pt', color: '#222', borderTop: '1px solid #888', paddingTop: '4pt' }}>
-                        <strong>Sumber:</strong> {doc.sumber.map((s) => `${s.judul} (${s.penerbit}, ${s.tahun}${s.halaman ? `, ${s.halaman}` : ''})`).join('; ')}. · {doc.modulPorong}.
+                        <strong>Tahukah Kamu? (Wawasan Luas):</strong> {doc.tahukahKamu}
                       </p>
                     </div>
                   </div>

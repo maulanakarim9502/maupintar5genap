@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420" role="img" aria-label="Prinsip Keseimbangan &amp; Proporsi Menggambar Ekspresif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="640" height="420" rx="16" fill="#ffffff" stroke="#1c1917" stroke-width="3"/>
+  <rect x="0" y="0" width="640" height="58" rx="14" fill="#b45309"/>
+  <rect x="0" y="42" width="640" height="16" fill="#b45309"/>
+  <text x="24" y="30" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#ffffff">Prinsip Keseimbangan &amp; Proporsi Menggambar Ekspresif</text>
+  <text x="24" y="49" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#ecfdf5">Keseimbangan Simetris, Asimetris, &amp; Proporsi Tumbuhan (Seni Rupa)</text>
+  <rect x="30" y="82" width="275" height="150" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+  <line x1="167" y1="95" x2="167" y2="215" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <circle cx="115" cy="155" r="28" fill="#10b981"/>
+  <circle cx="220" cy="155" r="28" fill="#10b981"/>
+  <text x="167" y="102" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700">Keseimbangan Simetris</text>
+  <text x="167" y="220" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#475569">Kiri dan kanan sama berat &amp; bentuknya</text>
+  <rect x="335" y="82" width="275" height="150" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+  <circle cx="400" cy="155" r="34" fill="#f59e0b"/>
+  <circle cx="515" cy="135" r="17" fill="#0ea5e9"/>
+  <circle cx="545" cy="172" r="14" fill="#10b981"/>
+  <text x="472" y="102" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700">Keseimbangan Asimetris</text>
+  <text x="472" y="220" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#475569">Ukuran beda tetapi komposisi tetap seimbang</text>
+  <rect x="24" y="248" width="592" height="128" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="36" y="271" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Prinsip Proporsi Objek Tumbuhan &amp; Garis Horizon</text>
+  <line x1="34" y1="278" x2="606" y2="278" stroke="#b45309" stroke-width="1" stroke-opacity="0.35"/>
+  <text x="36" y="292" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">• Proporsi: perbandingan ukuran antarbagian (misal akar, batang, daun, bunga sesuai ukuran nyata).</text>
+  <text x="36" y="311" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">• Komposisi &amp; Perspektif: benda di depan tampak besar &amp; jelas, benda di belakang tampak lebih kecil.</text>
+  <text x="618" y="405" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#78716c">MauPintar Kelas 5 · Media Visual Edukatif</text>
+</svg>

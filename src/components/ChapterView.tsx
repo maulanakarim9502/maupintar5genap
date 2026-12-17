@@ -9,7 +9,6 @@ import {
   EyeOff,
   FileText,
   HelpCircle,
-  Layers,
   Lightbulb,
   Lock,
   Newspaper,
@@ -138,8 +137,6 @@ export function ChapterView({
                 <span>{subject.nama}</span>
                 <span aria-hidden="true"> · </span>
                 <span>Bab {subBab.babNo}</span>
-                <span aria-hidden="true"> · </span>
-                <span>{subBab.verifikasi ? 'Terverifikasi Buku Resmi' : 'Rujukan CP Mulok Jatim'}</span>
               </div>
               <h1 className="text-xl sm:text-2xl font-extrabold text-stone-900 dark:text-stone-100 mt-0.5 text-balance">
                 {subBab.babJudul}
@@ -229,53 +226,17 @@ export function ChapterView({
             </button>
           </div>
 
-          {!subBab.verifikasi && subBab.catatanVerifikasi && (
-            <div className="rounded-lg border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/30 p-3.5 text-xs sm:text-sm text-amber-900 dark:text-amber-200">
-              <strong>Catatan Verifikasi:</strong> {subBab.catatanVerifikasi}
-            </div>
-          )}
-
-          {/* Identitas Modul SIBER & Profil Pelajar Pancasila */}
-          <section className="rounded-xl border border-emerald-200 dark:border-emerald-900 bg-emerald-50/50 dark:bg-emerald-950/20 p-4 space-y-2.5">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="text-xs sm:text-sm font-extrabold text-emerald-900 dark:text-emerald-300 flex items-center gap-2">
-                <Layers className="w-4 h-4 shrink-0" />
-                <span>{subBab.modulPorong}</span>
-              </div>
-              <span className="text-[11px] font-bold text-stone-600 dark:text-stone-300">
-                Kurikulum Merdeka Fase C · BSKAP 046/H/KR/2025
-              </span>
-            </div>
-            {subBab.aktivitasSiber && subBab.aktivitasSiber.profilP5.length > 0 && (
-              <div className="text-xs text-stone-700 dark:text-stone-300 flex flex-wrap items-center gap-1.5">
-                <Compass className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400 shrink-0" />
-                <strong>Dimensi Profil Pelajar Pancasila (P5):</strong>
-                <span>{subBab.aktivitasSiber.profilP5.join(' · ')}</span>
-              </div>
-            )}
-          </section>
-
-          {/* Peta Bab */}
-          <section className="space-y-2">
-            <h2 className="text-base sm:text-lg font-extrabold text-stone-900 dark:text-stone-100">
-              Peta Bab &amp; Tujuan Pembelajaran
+          {/* Tujuan Pembelajaran (TP) */}
+          <section className="rounded-xl border border-emerald-200 dark:border-emerald-900 bg-emerald-50/60 dark:bg-emerald-950/25 p-4 sm:p-5 space-y-2">
+            <h2 className="text-sm sm:text-base font-extrabold text-emerald-900 dark:text-emerald-300 flex items-center gap-2">
+              <Compass className="w-4 h-4 shrink-0" />
+              <span>Tujuan Pembelajaran (TP)</span>
             </h2>
-            <div className="overflow-x-auto">
-              <table className="w-full text-xs sm:text-sm border-collapse border border-stone-300 dark:border-stone-700">
-                <thead>
-                  <tr className="bg-stone-100 dark:bg-stone-800 text-left">
-                    <th className="border border-stone-300 dark:border-stone-700 p-2.5">Capaian Pembelajaran (CP)</th>
-                    <th className="border border-stone-300 dark:border-stone-700 p-2.5">Tujuan Pembelajaran (ATP)</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td className="border border-stone-300 dark:border-stone-700 p-2.5">{subBab.cp.join(' ')}</td>
-                    <td className="border border-stone-300 dark:border-stone-700 p-2.5">{subBab.atp.join(' ')}</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+            <ul className="list-disc pl-5 space-y-1 text-xs sm:text-sm text-stone-800 dark:text-stone-200 font-medium">
+              {subBab.atp.map((tp, idx) => (
+                <li key={idx}>{tp}</li>
+              ))}
+            </ul>
           </section>
 
           {/* Artikel Pemahaman Kontekstual */}
@@ -542,7 +503,7 @@ export function ChapterView({
             </figure>
           ))}
 
-          {/* Rangkuman & Sumber */}
+          {/* Rangkuman */}
           <section className="space-y-3 pt-4 border-t border-stone-200 dark:border-stone-800">
             <h2 className="text-base font-extrabold text-stone-900 dark:text-stone-100">Rangkuman</h2>
             <ul className="list-disc pl-5 space-y-1 text-stone-800 dark:text-stone-200">
@@ -550,15 +511,6 @@ export function ChapterView({
                 <li key={i}>{r}</li>
               ))}
             </ul>
-            <div className="pt-3 text-xs text-stone-500 dark:text-stone-400 space-y-1">
-              <div>
-                <strong>Sumber &amp; Rujukan:</strong>{' '}
-                {subBab.sumber.map((s) => `${s.judul} (${s.penerbit}, ${s.tahun}${s.halaman ? `, ${s.halaman}` : ''})`).join('; ')}.
-              </div>
-              <div>
-                <strong>Dokumen Lokal:</strong> {subBab.modulPorong}.
-              </div>
-            </div>
           </section>
 
           {/* Bottom next steps */}

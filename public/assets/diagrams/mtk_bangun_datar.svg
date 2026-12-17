@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420" role="img" aria-label="Diagram Rumus Luas Bangun Datar Kelas 5">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="640" height="420" rx="16" fill="#ffffff" stroke="#1c1917" stroke-width="3"/>
+  <rect x="0" y="0" width="640" height="58" rx="14" fill="#1d4ed8"/>
+  <rect x="0" y="42" width="640" height="16" fill="#1d4ed8"/>
+  <text x="24" y="30" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#ffffff">Diagram Rumus Luas Bangun Datar Kelas 5</text>
+  <text x="24" y="49" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#ecfdf5">Alas (a) dan Tinggi (t) Selalu Tegak Lurus 90° (Matematika Bab 5)</text>
+  <rect x="30" y="88" width="90" height="90" fill="#dcfce7" stroke="#047857" stroke-width="2.5"/>
+  <text x="75" y="138" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#064e3b">Persegi</text>
+  <text x="75" y="198" text-anchor="middle" font-family="monospace" font-size="12.5" font-weight="700" fill="#1e293b">L = s × s</text>
+  <polygon points="165,178 285,178 225,88" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>
+  <line x1="225" y1="88" x2="225" y2="178" stroke="#b45309" stroke-width="2" stroke-dasharray="5,4"/>
+  <rect x="225" y="166" width="12" height="12" fill="none" stroke="#b45309" stroke-width="1.5"/>
+  <text x="234" y="136" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#78350f">t</text>
+  <text x="225" y="198" text-anchor="middle" font-family="monospace" font-size="12.5" font-weight="700" fill="#1e293b">L = ½ × a × t</text>
+  <polygon points="340,178 440,178 465,88 365,88" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5"/>
+  <line x1="365" y1="88" x2="365" y2="178" stroke="#0369a1" stroke-width="2" stroke-dasharray="5,4"/>
+  <text x="405" y="198" text-anchor="middle" font-family="monospace" font-size="12.5" font-weight="700" fill="#1e293b">L = a × t</text>
+  <polygon points="495,178 615,178 590,88 520,88" fill="#f3e8ff" stroke="#6d28d9" stroke-width="2.5"/>
+  <text x="555" y="82" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#4c1d95">a</text>
+  <text x="555" y="198" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#1e293b">½×(a+b)×t</text>
+  <polygon points="105,230 165,280 105,340 45,280" fill="#fee2e2" stroke="#b91c1c" stroke-width="2.5"/>
+  <line x1="105" y1="230" x2="105" y2="340" stroke="#b91c1c" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <line x1="45" y1="280" x2="165" y2="280" stroke="#b91c1c" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <text x="105" y="362" text-anchor="middle" font-family="monospace" font-size="12.5" font-weight="700" fill="#1e293b">L = ½ × d₁ × d₂</text>
+  <rect x="215" y="228" width="398" height="140" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+  <text x="227" y="251" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Dekomposisi Bangun Gabungan &amp; Satuan Luas</text>
+  <line x1="225" y1="258" x2="603" y2="258" stroke="#334155" stroke-width="1" stroke-opacity="0.35"/>
+  <text x="227" y="272" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">1. Pecah bangun gabungan (misal bentuk rumah / huruf L)</text>
+  <text x="227" y="291" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">   menjadi persegi panjang + segitiga.</text>
+  <text x="227" y="310" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">2. Hitung luas tiap bagian, lalu jumlahkan seluruhnya.</text>
+  <text x="227" y="329" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">3. Ingat: 1 m² = 10.000 cm² · 1 hektare (ha) = 10.000 m².</text>
+  <text x="618" y="405" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#78716c">MauPintar Kelas 5 · Media Visual Edukatif</text>
+</svg>
